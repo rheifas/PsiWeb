@@ -1,0 +1,33 @@
+@startuml
+actor Psicologo
+boundary InterfaceWeb
+control AtendimentoService
+control AutorizacaoService
+database AgendamentoRepository
+database AtendimentoRepository
+
+Psicologo -> InterfaceWeb : concluir atendimento
+InterfaceWeb -> AtendimentoService : registrar(ator, agendamentoId)
+AtendimentoService -> AutorizacaoService : conferirVinculoEPermissao(ator, agendamentoId)
+AutorizacaoService --> AtendimentoService : autorizado?
+alt autorizado
+  AtendimentoService -> AgendamentoRepository : consultar(agendamentoId)
+  AgendamentoRepository --> AtendimentoService : agendamento e status
+  AtendimentoService -> AtendimentoRepository : existePorAgendamento(agendamentoId)
+  AtendimentoRepository --> AtendimentoService : jaExiste?
+  alt status CONFIRMADO e registro inexistente
+    group Transacao atomica
+      AtendimentoService -> AtendimentoRepository : salvar atendimento administrativo
+      AtendimentoRepository --> AtendimentoService : atendimento salvo
+      AtendimentoService -> AgendamentoRepository : atualizarStatus(agendamentoId, REALIZADO)
+      AgendamentoRepository --> AtendimentoService : status atualizado
+    end
+    AtendimentoService --> InterfaceWeb : conclusao registrada
+  else status inelegivel ou duplicidade
+    AtendimentoService --> InterfaceWeb : operacao recusada
+  end
+else usuario sem vinculo/permissao
+  AtendimentoService --> InterfaceWeb : acesso negado
+end
+InterfaceWeb --> Psicologo : resultado
+@enduml

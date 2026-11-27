@@ -1,0 +1,20 @@
+@startuml
+actor Usuario
+boundary InterfaceWeb
+control AutenticacaoService
+control AutorizacaoService
+database UsuarioRepository
+Usuario -> InterfaceWeb : informar credenciais
+InterfaceWeb -> AutenticacaoService : autenticar(email, senha)
+AutenticacaoService -> UsuarioRepository : buscarPorEmail(email)
+UsuarioRepository --> AutenticacaoService : usuario e senhaHash
+AutenticacaoService -> AutenticacaoService : verificarHash e status
+alt credenciais válidas e ativo
+ AutenticacaoService -> AutorizacaoService : carregarPermissoes(usuario)
+ AutorizacaoService --> AutenticacaoService : permissões
+ AutenticacaoService --> InterfaceWeb : sessão autorizada
+else inválidas ou bloqueado
+ AutenticacaoService --> InterfaceWeb : acesso negado
+end
+InterfaceWeb --> Usuario : resposta
+@enduml

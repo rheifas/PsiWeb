@@ -1,0 +1,31 @@
+@startuml
+component "Interface Web" as Web
+component "API REST" as API
+component "Servico de Identidade" as ID
+component "Servico de Agenda" as AG
+component "Servico de Atendimento" as AT
+component "Servico de Notificacoes" as NF
+component "Disparador programado" as Scheduler
+database "MySQL" as DB
+cloud "Gateway de e-mail" as Mail
+
+Web --> API : HTTPS
+API --> ID : operacoes de acesso
+API --> AG : agendamentos
+API --> AT : atendimentos
+AG --> NF : programar lembrete
+Scheduler --> NF : processar lembretes vencidos
+ID --> DB : repositorio
+AG --> DB : repositorio
+AT --> DB : repositorio
+NF --> DB : ler elegibilidade e registrar resultado
+NF --> Mail : solicitar envio minimo via TLS
+note right of Scheduler
+  Disparador temporal interno,
+  nao e um servico externo adicional.
+end note
+note right of NF
+  Enviar apenas se agendamento
+  confirmado; sem dados clinicos.
+end note
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+[*] --> PENDENTE : criar
+PENDENTE --> CONFIRMADO : confirmar [horário válido]
+PENDENTE --> CANCELADO : cancelar
+CONFIRMADO --> CANCELADO : cancelar [antes da execução]
+CONFIRMADO --> REALIZADO : registrar conclusão
+PENDENTE --> EXPIRADO : prazo excedido
+CANCELADO --> [*]
+EXPIRADO --> [*]
+REALIZADO --> [*]
+@enduml

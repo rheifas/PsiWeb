@@ -1,0 +1,134 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+class Usuario {
+  -id: Long
+  -email: String
+  -senhaHash: String
+  -status: StatusUsuario
+  -criadoEm: DateTime
+  +autenticar(senha): Boolean
+  +bloquear(): void
+}
+
+class Perfil {
+  -id: Long
+  -nome: String
+  +autoriza(codigo): Boolean
+}
+
+class Permissao {
+  -id: Long
+  -codigo: String
+}
+
+class Psicologo {
+  -id: Long
+  -nome: String
+  -crp: String
+  -ativo: Boolean
+  +definirDisponibilidade(): void
+}
+
+class Paciente {
+  -id: Long
+  -nome: String
+  -contato: String
+  -status: StatusPaciente
+  +atualizarCadastro(): void
+}
+
+class AreaAtuacao {
+  -id: Long
+  -nome: String
+}
+
+class VinculoProfissional {
+  -id: Long
+  -ativo: Boolean
+  -criadoEm: DateTime
+  +encerrar(): void
+}
+
+class Disponibilidade {
+  -id: Long
+  -inicio: DateTime
+  -fim: DateTime
+  +contem(intervalo): Boolean
+}
+
+class Agendamento {
+  -id: Long
+  -inicio: DateTime
+  -fim: DateTime
+  -status: StatusAgendamento
+  +confirmar(): void
+  +cancelar(): void
+  +marcarRealizado(): void
+}
+
+class Atendimento {
+  -id: Long
+  -registradoEm: DateTime
+  -status: String
+  +registrarConclusao(): void
+}
+
+class Lembrete {
+  -id: Long
+  -envioPrevisto: DateTime
+  -enviadoEm: DateTime [0..1]
+  -status: StatusLembrete
+  +marcarEnviado(): void
+}
+
+enum StatusUsuario {
+  ATIVO
+  BLOQUEADO
+  INATIVO
+}
+
+enum StatusPaciente {
+  ATIVO
+  INATIVO
+}
+
+enum StatusAgendamento {
+  PENDENTE
+  CONFIRMADO
+  CANCELADO
+  REALIZADO
+  EXPIRADO
+}
+
+enum StatusLembrete {
+  PENDENTE
+  ENVIADO
+  FALHOU
+  CANCELADO
+}
+
+class RegistroAuditoria {
+  -id: Long
+  -acao: String
+  -entidade: String
+  -entidadeId: Long [0..1]
+  -instante: DateTime
+  +registrar(): void
+}
+
+Usuario "0..1" -- "0..1" Psicologo : conta profissional
+Usuario "0..1" -- "0..1" Paciente : acesso opcional
+Usuario "*" -- "*" Perfil : atribuição
+Perfil "*" -- "*" Permissao : concessão
+Psicologo "*" -- "*" AreaAtuacao : exerce
+Psicologo "1" -- "0..*" VinculoProfissional
+Paciente "1" -- "0..*" VinculoProfissional
+Psicologo "1" *-- "0..*" Disponibilidade
+Psicologo "1" -- "0..*" Agendamento
+Paciente "1" -- "0..*" Agendamento
+Agendamento "1" *-- "0..1" Atendimento
+Agendamento "1" *-- "0..*" Lembrete
+Usuario "0..1" -- "0..*" RegistroAuditoria
+@enduml

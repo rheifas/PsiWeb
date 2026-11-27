@@ -1,0 +1,31 @@
+@startuml
+title PsiWeb - Diagrama de pacotes e dependências
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "apresentacao" as UI {
+}
+package "aplicacao" as APP {
+  interface "RepositorioUsuario" as IUsuario
+  interface "RepositorioAgendamento" as IAgenda
+  interface "GatewayNotificacao" as IGateway
+}
+package "dominio" as DOM {
+}
+package "infraestrutura.persistencia" as DB {
+}
+package "infraestrutura.notificacoes" as NOT {
+}
+
+UI ..> APP : solicita casos de uso
+APP ..> DOM : usa entidades e regras
+DB ..> APP : implementa contratos de repositório
+DB ..> DOM : mapeia entidades
+NOT ..> APP : implementa GatewayNotificacao
+
+note bottom of APP
+  Os contratos ficam na camada de aplicacao.
+  Os servicos usam interfaces, nao adaptadores concretos.
+end note
+@enduml

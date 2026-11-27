@@ -1,0 +1,39 @@
+@startuml
+actor Atendente
+boundary InterfaceWeb
+control AgendaService
+control AutorizacaoService
+database VinculoProfissionalRepository
+database DisponibilidadeRepository
+database AgendamentoRepository
+
+Atendente -> InterfaceWeb : solicitar agendamento
+InterfaceWeb -> AgendaService : agendar(ator, psicologo, paciente, intervalo)
+AgendaService -> AutorizacaoService : validarPermissao(ator, operacao)
+AutorizacaoService --> AgendaService : autorizado?
+alt autorizado
+  AgendaService -> VinculoProfissionalRepository : verificarVinculoAtivo(psicologo, paciente)
+  VinculoProfissionalRepository --> AgendaService : vinculoAtivo?
+  alt vinculo ativo
+    AgendaService -> DisponibilidadeRepository : verificarDisponibilidade(psicologo, intervalo)
+    DisponibilidadeRepository --> AgendaService : janelaValida?
+    AgendaService -> AgendamentoRepository : verificarConflito(psicologo, intervalo)
+    AgendamentoRepository --> AgendaService : conflito?
+    alt janela valida e sem conflito
+      AgendaService -> AgendamentoRepository : salvar(agendamento PENDENTE)
+      AgendamentoRepository --> AgendaService : agendamento criado
+      AgendaService --> InterfaceWeb : criacao confirmada
+    else horario indisponivel ou conflito
+      AgendaService --> InterfaceWeb : rejeicao justificada
+    end
+  else vinculo inexistente ou inativo
+    AgendaService --> InterfaceWeb : vinculo nao autorizado
+  end
+else permissao insuficiente
+  AgendaService --> InterfaceWeb : acesso negado
+end
+InterfaceWeb --> Atendente : resultado
+note over AgendaService,AgendamentoRepository
+  Revalidar conflito dentro de transacao na implementacao futura.
+end note
+@enduml

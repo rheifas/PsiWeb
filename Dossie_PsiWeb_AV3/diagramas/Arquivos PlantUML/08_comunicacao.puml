@@ -1,0 +1,16 @@
+@startuml
+object "interface:InterfaceWeb" as UI
+object "agenda:AgendaService" as Agenda
+object "autorizacao:AutorizacaoService" as Aut
+object "vinculo:VinculoProfissionalRepository" as V
+object "disp:DisponibilidadeRepository" as D
+object "ag:AgendamentoRepository" as A
+
+UI --> Agenda : 1: agendar(ator, psicologo, paciente, intervalo)
+Agenda --> Aut : 1.1: validarPermissao()
+Agenda --> V : 1.2: verificarVinculoAtivo() [autorizado]
+Agenda --> D : 1.3: verificarDisponibilidade() [vinculo ativo]
+Agenda --> A : 1.4: verificarConflito() [janela valida]
+Agenda --> A : 1.5: salvar(PENDENTE) [sem conflito]
+Agenda --> UI : 1.6: resultado
+@enduml
