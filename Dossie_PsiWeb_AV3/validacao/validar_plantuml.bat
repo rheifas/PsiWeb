@@ -1,25 +1,49 @@
 @echo off
 setlocal EnableDelayedExpansion
-if "%~1"=="" (
-  echo Uso: validar_plantuml.bat "C:\caminho\para\plantuml.jar"
+
+if not "%~1"=="" (
+  set "JAR=%~1"
+) else if exist "%~dp0plantuml.jar" (
+  set "JAR=%~dp0plantuml.jar"
+) else (
+  for %%J in ("%~dp0plantuml*.jar") do (
+    set "JAR=%%~fJ"
+    goto :achou_jar
+  )
+)
+
+:achou_jar
+if not defined JAR (
+  echo ERRO: JAR do PlantUML nao encontrado em "%~dp0" e nenhum caminho foi informado.
+  echo Coloque o arquivo .jar na pasta validacao ou execute: validar_plantuml.bat "caminho\plantuml.jar"
   exit /b 2
 )
-set "JAR=%~1"
+
 if not exist "%JAR%" (
-  echo ERRO: arquivo PlantUML JAR nao encontrado: %JAR%
+  echo ERRO: arquivo PlantUML JAR nao encontrado: "%JAR%"
   exit /b 2
 )
+
 where java >nul 2>&1
 if errorlevel 1 (
   echo ERRO: Java nao encontrado no PATH.
   exit /b 2
 )
+
 set "PROJETO=%~dp0.."
 set "ORIGEM=%PROJETO%\diagramas\Arquivos PlantUML"
 set "DESTINO=%~dp0plantuml_renderizados"
+
+if not exist "%ORIGEM%" (
+  echo ERRO: pasta de origem nao encontrada: "%ORIGEM%"
+  exit /b 2
+)
+
 if not exist "%DESTINO%" mkdir "%DESTINO%"
+
 set /a TOTAL=0
 set /a FALHAS=0
+
 for %%F in ("%ORIGEM%\*.puml") do (
   set /a TOTAL+=1
   echo.
@@ -43,6 +67,7 @@ for %%F in ("%ORIGEM%\*.puml") do (
     )
   )
 )
+
 echo.
 echo Total de fontes: !TOTAL!
 echo Falhas detectadas: !FALHAS!
