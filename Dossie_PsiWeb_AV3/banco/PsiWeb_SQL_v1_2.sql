@@ -120,7 +120,7 @@ CREATE TABLE lembrete (
     agendamento_id BIGINT NOT NULL,
     envio_previsto DATETIME NOT NULL,
     enviado_em DATETIME NULL,
-    status ENUM('PENDENTE','ENVIADO','FALHOU','CANCELADO') NOT NULL DEFAULT 'PENDENTE',
+    status ENUM('PENDENTE','PROCESSANDO','ENVIADO','FALHOU','CANCELADO') NOT NULL DEFAULT 'PENDENTE',
     FOREIGN KEY(agendamento_id) REFERENCES agendamento(id),
     INDEX idx_lembrete_fila(status,envio_previsto)
 ) ENGINE=InnoDB;
@@ -150,3 +150,4 @@ CREATE TABLE registro_auditoria (
 -- Regras entre registros, incluindo sobreposição de horários,
 -- autorização e transições de estado, exigem validação transacional
 -- na camada de aplicação; não são garantidas apenas por este DDL.
+
