@@ -1,10 +1,11 @@
 # Verificação técnica do PsiWeb
 
-O relatório desta pasta registra os resultados e seus limites. A revisão 1.5 possui 14 fontes UML e 14 exportações vigentes em diagramas/Exportacoes.
+O pacote contém 14 fontes editáveis em diagramas/Arquivos PlantUML e um único conjunto de 14 PNGs em diagramas/Exportacoes.
 
-Para conferir a sintaxe e gerar imagens, executar validar_plantuml.bat com Java e um JAR do PlantUML. A rotina antiga grava sua saída em plantuml_renderizados. Conferir essas imagens e somente então atualizar Exportacoes e o dossiê.
+Executar validar_plantuml.bat na pasta validacao. O script utiliza Java e o JAR fornecido, verifica a sintaxe em UTF-8 e atualiza diretamente Exportacoes. A quantidade de fontes diferente de 14 encerra a execução com erro. O processo não cria pastas alternativas de imagens.
 
-Para comparar DDL, dicionário, DER, contratos e matriz, executar verificar_consistencia.ps1 com PowerShell. O arquivo resultado_consistencia.txt contém a saída desta revisão.
+Executar verificar_consistencia.ps1 por PowerShell para comparar DDL, dicionário, DER, contratos e matriz. Executar verificar_organizacao.ps1 para conferir o inventário e os links Markdown locais.
 
-validar_estrutura_mysql.sql contém consultas para uma base de testes criada pelo DDL. Nenhuma execução do banco revisado é presumida pelo verificador estático.
+O arquivo validar_estrutura_mysql.sql contém consultas destinadas a uma base de testes criada pelo DDL. O esquema revisado não foi executado em MySQL nesta auditoria. Compilação de PlantUML e comparação estática não comprovam comportamento funcional ou concorrência.
 
+A conferência dos requisitos do professor está em ../documentacao/conferencia_entrega.md. O resultado técnico anterior permanece em RELATORIO_VALIDACAO_TECNICA.md.

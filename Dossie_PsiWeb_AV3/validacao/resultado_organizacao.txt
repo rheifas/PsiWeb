@@ -1,0 +1,3 @@
+OK: um DOCX, um PDF, 14 fontes, 14 PNGs, pares completos e ausencia de copias antigas
+OK: 7 links Markdown locais resolvidos
+Limite: links externos e semantica UML exigem conferencia especifica
