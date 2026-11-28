@@ -1,11 +1,23 @@
 @startuml
 [*] --> PENDENTE : criar
-PENDENTE --> CONFIRMADO : confirmar [horário válido]
+PENDENTE --> CONFIRMADO : confirmar [autorizado e agora < inicio]
 PENDENTE --> CANCELADO : cancelar
 CONFIRMADO --> CANCELADO : cancelar [antes da execução]
 CONFIRMADO --> REALIZADO : registrar conclusão
-PENDENTE --> EXPIRADO : prazo excedido
+PENDENTE --> EXPIRADO : verificar prazo [agora >= inicio]
 CANCELADO --> [*]
 EXPIRADO --> [*]
 REALIZADO --> [*]
+
+note right of EXPIRADO
+  Somente PENDENTE expira.
+  Rechecagem na confirmação e rotina temporal.
+  A atualização é atômica e auditada.
+end note
+
+note bottom of CONFIRMADO
+  CONFIRMADO não expira automaticamente.
+  REALIZADO exige registro de atendimento.
+end note
 @enduml
+

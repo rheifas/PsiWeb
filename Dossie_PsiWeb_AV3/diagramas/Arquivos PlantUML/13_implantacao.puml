@@ -18,3 +18,4 @@ Client -- Server : HTTPS/TLS
 Server -- Data : conexão autenticada/TLS
 Server -- Mail : HTTPS/TLS
 @enduml
+

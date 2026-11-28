@@ -4,6 +4,7 @@ component "API REST" as API
 component "Servico de Identidade" as ID
 component "Servico de Agenda" as AG
 component "Servico de Atendimento" as AT
+component "Servico de Cadastro" as CAD
 component "Servico de Notificacoes" as NF
 component "Disparador programado" as Scheduler
 database "MySQL" as DB
@@ -13,11 +14,14 @@ Web --> API : HTTPS
 API --> ID : operacoes de acesso
 API --> AG : agendamentos
 API --> AT : atendimentos
+API --> CAD : cadastro e perfil próprio
 AG --> NF : programar lembrete
 Scheduler --> NF : processar lembretes vencidos
+Scheduler --> AG : expirar PENDENTES com inicio atingido
 ID --> DB : repositorio
 AG --> DB : repositorio
 AT --> DB : repositorio
+CAD --> DB : RepositorioPsicologo e RepositorioPaciente
 NF --> DB : ler elegibilidade e registrar resultado
 NF --> Mail : solicitar envio minimo via TLS
 note right of Scheduler
@@ -26,6 +30,11 @@ note right of Scheduler
 end note
 note right of NF
   Enviar apenas se agendamento
-  confirmado; sem dados clinicos.
+  confirmado e antes do início.
+  PENDENTE passa a PROCESSANDO de modo atômico.
+  Uma tentativa automática, sem reenvio automático.
+  Sucesso: ENVIADO. Falha ou timeout: FALHOU.
+  Sem dados clínicos na mensagem.
 end note
 @enduml
+

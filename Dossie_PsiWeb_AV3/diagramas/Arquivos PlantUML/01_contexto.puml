@@ -19,3 +19,4 @@ Atendente --> Core
 Paciente --> Core
 Core --> Email : lembretes mínimos
 @enduml
+

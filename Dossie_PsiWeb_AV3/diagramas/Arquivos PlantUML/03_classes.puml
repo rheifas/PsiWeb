@@ -29,6 +29,7 @@ class Psicologo {
   -crp: String
   -ativo: Boolean
   +definirDisponibilidade(): void
+  +atualizarPerfilProprio(nome, areas): void
 }
 
 class Paciente {
@@ -66,6 +67,7 @@ class Agendamento {
   +confirmar(): void
   +cancelar(): void
   +marcarRealizado(): void
+  +expirar(agora): void
 }
 
 class Atendimento {
@@ -81,6 +83,9 @@ class Lembrete {
   -enviadoEm: DateTime [0..1]
   -status: StatusLembrete
   +marcarEnviado(): void
+  +iniciarProcessamento(): void
+  +marcarFalha(): void
+  +cancelar(): void
 }
 
 enum StatusUsuario {
@@ -104,6 +109,7 @@ enum StatusAgendamento {
 
 enum StatusLembrete {
   PENDENTE
+  PROCESSANDO
   ENVIADO
   FALHOU
   CANCELADO
@@ -132,3 +138,4 @@ Agendamento "1" *-- "0..1" Atendimento
 Agendamento "1" *-- "0..*" Lembrete
 Usuario "0..1" -- "0..*" RegistroAuditoria
 @enduml
+

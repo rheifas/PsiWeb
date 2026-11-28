@@ -29,7 +29,6 @@ rectangle "PsiWeb" {
   usecase "UC-08\nEnviar lembrete\nprogramado" as UC8
   usecase "UC-09\nConsultar painel\nadministrativo" as UC9
   usecase "Validar autorização" as VAL
-  usecase "Validar horário" as VH
   usecase "Verificar elegibilidade\ndo lembrete" as VL
 }
 
@@ -40,6 +39,8 @@ Pac --> UC1
 Adm --> UC2
 Adm --> UC3
 Ate --> UC3
+Psi --> UC3 : editar perfil próprio
+Adm --> UC4
 Psi --> UC4
 Ate --> UC4
 Pac --> UC4 : consulta própria
@@ -48,11 +49,12 @@ Psi --> UC6
 Adm --> UC7
 Adm --> UC9
 Tempo --> UC8 : gatilho no horário previsto
+Tempo --> UC4 : expirar pendentes
 Ext -- UC8 : apoio ao envio
 
 UC2 ..> VAL : <<include>>
 UC3 ..> VAL : <<include>>
-UC4 ..> VH : <<include>>
+UC4 ..> VAL : <<include>>
 UC5 ..> VAL : <<include>>
 UC6 ..> VAL : <<include>>
 UC7 ..> VAL : <<include>>
@@ -66,8 +68,21 @@ note right of UC8
   agendamento permanecer CONFIRMADO.
 end note
 
+note right of UC3
+  O psicólogo altera somente nome e áreas
+  do próprio cadastro ativo, sem modificar
+  CRP, situação, conta ou permissões.
+end note
+
+note bottom of UC4
+  RF-015: paciente consulta somente a própria agenda.
+  Validar horário aplica-se à criação e à confirmação.
+  RN-009: PENDENTE expira quando agora >= início.
+end note
+
 note bottom of Tempo
   Gatilho conceitual de tempo;
   não implica nova integração externa.
 end note
 @enduml
+
