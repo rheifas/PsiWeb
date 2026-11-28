@@ -1,15 +1,10 @@
-# Validação de Diagramas PlantUML — PsiWeb
+# Verificação técnica do PsiWeb
 
-Valida os arquivos `.puml` em `diagramas/Arquivos PlantUML` e gera os `.png` em `validacao/plantuml_renderizados`.
+O relatório desta pasta registra os resultados e seus limites. A revisão 1.5 possui 14 fontes UML e 14 exportações vigentes em diagramas/Exportacoes.
 
-## Pré-requisitos
-- **Java** instalado e no `PATH`
-- **JAR do PlantUML** dentro da pasta `validacao/`
+Para conferir a sintaxe e gerar imagens, executar validar_plantuml.bat com Java e um JAR do PlantUML. A rotina antiga grava sua saída em plantuml_renderizados. Conferir essas imagens e somente então atualizar Exportacoes e o dossiê.
 
-## Como executar pelo CMD
+Para comparar DDL, dicionário, DER, contratos e matriz, executar verificar_consistencia.ps1 com PowerShell. O arquivo resultado_consistencia.txt contém a saída desta revisão.
 
-1. Abra o **CMD** na pasta `validacao`.
-2. Execute:
+validar_estrutura_mysql.sql contém consultas para uma base de testes criada pelo DDL. Nenhuma execução do banco revisado é presumida pelo verificador estático.
 
-```cmd
-validar_plantuml.bat
