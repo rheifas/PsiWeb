@@ -1,6 +1,6 @@
 # Decisões da revisão para validação do líder
 
-Esta revisão conclui as definições técnicas indicadas no dossiê. As decisões abaixo integram a proposta de análise e projeto que será submetida à validação do líder antes de qualquer incorporação à main.
+Esta revisão 1.6 conclui a tipagem dos parâmetros e explicita a inversão de dependências na visão de componentes, preservando as regras de negócio indicadas no dossiê. As decisões abaixo integram a proposta de análise e projeto que será submetida à validação do líder antes de qualquer incorporação à main.
 
 ## Perfil profissional
 
@@ -27,3 +27,9 @@ Um registro PROCESSANDO deixado por interrupção exige reconciliação administ
 O catálogo possui 15 requisitos funcionais, 7 requisitos não funcionais, 10 regras de negócio e 9 casos de uso. As 14 fontes UML continuam editáveis. O banco mantém 15 tabelas e 57 campos. O domínio de lembrete.status acrescenta PROCESSANDO no DDL, no DER, no dicionário e na classe enumerada.
 
 O script DDL descreve a criação de uma base nova de testes. Não é uma migração de banco existente. Os resultados anteriores em MariaDB pertencem à versão anterior do esquema e não comprovam a execução desta revisão em MySQL.
+
+## Decisões de tipagem e arquitetura (1.6)
+
+As cinco operações de domínio listadas em `contratos_aplicacao.md` agora possuem parâmetros tipados. A coleção `Set<AreaAtuacao>` evita representação duplicada das áreas informadas, sem substituir as regras de autorização. `Intervalo` é um valor temporal imutável, com `[inicio, fim)` e `inicio < fim`, sem tabela própria. A visão de componentes passa a identificar interfaces fornecidas e requeridas, `ServicoAutenticacao` e `ServicoAutorizacao` como serviços separados e adaptadores SQL/e-mail como únicos acessos diretos às tecnologias externas.
+
+As novas imagens de classes e componentes foram regeneradas a partir das fontes editáveis. O diagrama de componentes exibe os oito repositórios como um **agrupamento visual**; os contratos reais continuam nomeados individualmente no diagrama de pacotes. A correção não altera o script SQL nem comprova que o novo desenho tenha sido implementado.

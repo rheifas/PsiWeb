@@ -1,40 +1,67 @@
 @startuml
-component "Interface Web" as Web
-component "API REST" as API
-component "Servico de Identidade" as ID
-component "Servico de Agenda" as AG
-component "Servico de Atendimento" as AT
-component "Servico de Cadastro" as CAD
-component "Servico de Notificacoes" as NF
-component "Disparador programado" as Scheduler
-database "MySQL" as DB
-cloud "Gateway de e-mail" as Mail
+left to right direction
+title PsiWeb - serviços, contratos e adaptadores
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 15
 
-Web --> API : HTTPS
-API --> ID : operacoes de acesso
-API --> AG : agendamentos
-API --> AT : atendimentos
-API --> CAD : cadastro e perfil próprio
-AG --> NF : programar lembrete
-Scheduler --> NF : processar lembretes vencidos
-Scheduler --> AG : expirar PENDENTES com inicio atingido
-ID --> DB : repositorio
-AG --> DB : repositorio
-AT --> DB : repositorio
-CAD --> DB : RepositorioPsicologo e RepositorioPaciente
-NF --> DB : ler elegibilidade e registrar resultado
-NF --> Mail : solicitar envio minimo via TLS
-note right of Scheduler
-  Disparador temporal interno,
-  nao e um servico externo adicional.
+component "Interface Web" as WEB
+component "API REST" as API
+package "Aplicação" as APP {
+  component "ServicoAutenticacao" as AUTH
+  component "ServicoAutorizacao" as AUTZ
+  component "Servicos funcionais\nServicoCadastro / ServicoAgenda\nServicoAtendimento / ServicoNotificacoes" as BIZ
+  component "Disparador programado" as TIMER
+}
+package "Interfaces declaradas na aplicação" as PORTS {
+  interface "IAutenticacao" as IA
+  interface "IAutorizacao" as IZ
+  interface "Contratos funcionais\n(visão agrupada)" as IFUNC
+  interface "Repositorios (8 contratos)\n(visão agrupada)" as IR
+  interface "GatewayNotificacao" as GN
+}
+package "Infraestrutura" as INFRA {
+  component "Adaptadores SQL" as SQL
+  component "Adaptador de e-mail" as EMAIL
+}
+database "MySQL" as DB
+cloud "Provedor de e-mail" as MAIL
+
+WEB --> API : HTTPS
+API ..> IA : requer
+API ..> IFUNC : requer
+AUTH ..|> IA : fornece
+AUTZ ..|> IZ : fornece
+BIZ ..|> IFUNC : fornece
+AUTH ..> IR : requer
+AUTZ ..> IR : requer
+BIZ ..> IR : requer
+BIZ ..> IZ : requer
+BIZ ..> GN : requer
+TIMER ..> IFUNC : dispara rotinas
+SQL ..|> IR : fornece
+EMAIL ..|> GN : fornece
+SQL --> DB : consultas / transações
+EMAIL --> MAIL : TLS
+
+note top of IFUNC
+  Representação agrupada: ICadastro, IAgenda,
+  IAtendimento, INotificacoes. Os serviços
+  são independentes no catálogo e na arquitetura.
 end note
-note right of NF
-  Enviar apenas se agendamento
-  confirmado e antes do início.
-  PENDENTE passa a PROCESSANDO de modo atômico.
-  Uma tentativa automática, sem reenvio automático.
-  Sucesso: ENVIADO. Falha ou timeout: FALHOU.
-  Sem dados clínicos na mensagem.
+note bottom of IR
+  Agrupamento gráfico: RepositorioUsuario,
+  RepositorioPsicologo, RepositorioPaciente,
+  RepositorioVinculoProfissional,
+  RepositorioDisponibilidade, RepositorioAgendamento,
+  RepositorioAtendimento, RepositorioLembrete.
+  Nenhuma interface nova é criada pelo agrupamento.
+end note
+note bottom of BIZ
+  Agenda programa lembrete; disparador executa
+  expiração de pendentes e tentativa de notificação.
+  Aquisição condicional PENDENTE -> PROCESSANDO;
+  nenhuma informação clínica no e-mail.
 end note
 @enduml
-

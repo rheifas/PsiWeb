@@ -1,5 +1,5 @@
 # Revisão cruzada dos artefatos
-A revisão confronta o dossiê 1.5, as fontes UML, o DDL, o dicionário, a matriz e o roteiro. As decisões são submetidas à validação do líder.
+A revisão confronta o dossiê 1.6, as fontes UML, o DDL, o dicionário, a matriz e o roteiro. As decisões são submetidas à validação do líder.
 
 | Ponto | Correspondência |
 | --- | --- |
@@ -14,3 +14,10 @@ A compilação confirma que a sintaxe das fontes é aceita pelo PlantUML. A comp
 
 Os nomes, as matrículas, as contribuições da equipe, a validação do líder e a gravação permanecem sob responsabilidade dos participantes.
 
+
+## Conferência adicional da revisão 1.6
+
+- Os parâmetros `senha: String`, `codigo: String`, `nome: String`, `areas: Set<AreaAtuacao>`, `intervalo: Intervalo` e `agora: DateTime` estão presentes na fonte `03_classes.puml`.
+- `Intervalo` está declarado como objeto de valor sem tabela própria; não altera as 15 tabelas do DDL.
+- `12_componentes.puml` nomeia `ServicoAutenticacao`, `ServicoAutorizacao`, suas interfaces e portas de persistência/notificação. Interfaces **requeridas** e **fornecidas** são explicitadas; só os adaptadores se ligam ao MySQL e ao provedor de e-mail.
+- Figuras 3 e 12, descrições do dossiê, CA-RNF-006 e documentos auxiliares devem permanecer sincronizados com os arquivos de origem.

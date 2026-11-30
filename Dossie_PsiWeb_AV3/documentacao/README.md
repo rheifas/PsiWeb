@@ -1,5 +1,5 @@
 # Documentação do PsiWeb
-A revisão documental 1.5 integra o dossiê da AV3 de Análise Orientada a Objetos. O projeto descreve a análise e o projeto de uma plataforma administrativa para profissionais da Psicologia. A implementação funcional não é o produto principal solicitado.
+A revisão documental 1.6 integra o dossiê da AV3 de Análise Orientada a Objetos. O projeto descreve a análise e o projeto de uma plataforma administrativa para profissionais da Psicologia. A implementação funcional não é o produto principal solicitado.
 
 ## Arquivos vigentes
 Os caminhos são relativos a Dossie_PsiWeb_AV3.
@@ -23,7 +23,7 @@ O Word e o PDF indicados acima são os únicos dossiês vigentes deste pacote. A
 ## Conteúdo consolidado
 O catálogo reúne 15 requisitos funcionais, 7 requisitos não funcionais, 10 regras de negócio e 9 casos de uso. Há 14 fontes UML. O DDL, o DER e o dicionário mantêm 15 tabelas e 57 campos. A matriz relaciona requisito, caso de uso, classe, persistência, interação, qualidade e teste conceitual. Os arquivos CSV usam UTF-8 e ponto e vírgula como separador.
 
-A edição limitada do próprio perfil está em RF-004 e UC-03. A consulta exclusiva da própria agenda está em RF-015 e UC-04. RN-009 define a expiração dos agendamentos PENDENTES ao alcançar o início. RN-010 define uma tentativa automática de lembrete e a aquisição atômica no estado PROCESSANDO. O catálogo de contratos padroniza os nomes das interfaces utilizadas pelos serviços.
+A edição limitada do próprio perfil está em RF-004 e UC-03. A consulta exclusiva da própria agenda está em RF-015 e UC-04. RN-009 define a expiração dos agendamentos PENDENTES ao alcançar o início. RN-010 define uma tentativa automática de lembrete e a aquisição atômica no estado PROCESSANDO. O catálogo de contratos padroniza os nomes e a tipagem conceitual das interfaces utilizadas pelos serviços. A UML de classes explicita o objeto de valor Intervalo e a UML de componentes identifica interfaces requeridas/fornecidas e adaptadores SQL/e-mail.
 
 Essas definições pertencem à proposta desta revisão. O líder deverá verificá-las antes de incorporá-las à main. Não são apresentadas como decisões anteriormente aprovadas pelo grupo.
 
@@ -37,3 +37,7 @@ A equipe preencherá os nomes, as matrículas e as contribuições reais dos int
 
 Antes da entrega, validar a revisão com o líder, preencher os dados da equipe, conferir a gravação e verificar a correspondência entre os arquivos enviados e o vídeo.
 
+
+## Correções finais de tipagem e componentes
+
+Na revisão 1.6, as operações `autenticar`, `autoriza`, `atualizarPerfilProprio`, `contem` e `expirar` foram tipadas. O tipo `Intervalo` não representa tabela adicional. A Figura 12 separa as interfaces de serviços, os contratos exigidos pela aplicação e os adaptadores de persistência/e-mail; `Repositorios` indica um agrupamento visual dos oito contratos declarados individualmente na visão de pacotes. A geração dos PNGs e o relatório técnico devem acompanhar estas fontes.

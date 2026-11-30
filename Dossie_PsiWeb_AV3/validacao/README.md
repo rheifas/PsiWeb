@@ -9,3 +9,4 @@ Executar verificar_consistencia.ps1 por PowerShell para comparar DDL, dicionári
 O arquivo validar_estrutura_mysql.sql contém consultas destinadas a uma base de testes criada pelo DDL. O esquema revisado não foi executado em MySQL nesta auditoria. Compilação de PlantUML e comparação estática não comprovam comportamento funcional ou concorrência.
 
 A conferência dos requisitos do professor está em ../documentacao/conferencia_entrega.md. O resultado técnico anterior permanece em RELATORIO_VALIDACAO_TECNICA.md.
+Na revisão 1.6, o verificador inclui a assinatura `expirar(agora: DateTime)` e a checagem de `Intervalo`. A execução deste verificador em PowerShell deve ser confirmada no ambiente Windows da equipe; a compilação PlantUML será registrada separadamente. Não confundir execução de SQL em MariaDB da versão anterior com execução do esquema vigente.

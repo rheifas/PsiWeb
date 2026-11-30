@@ -28,11 +28,20 @@ $lembrete=[regex]::Match($classes,'(?ms)enum StatusLembrete \{(.*?)\}').Groups[1
 foreach($status in @('PENDENTE','PROCESSANDO','ENVIADO','FALHOU','CANCELADO')){Require ($lembrete -match ('\b'+$status+'\b')) ('Estado ausente: '+$status);Require ($ddl.lembrete.status -match $status) 'ENUM divergente no banco';Require ($der -match ('ENUM\(PENDENTE,PROCESSANDO,ENVIADO,FALHOU,CANCELADO\)')) 'ENUM divergente no DER'}
 $packages=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\11_pacotes.puml') -Raw
 foreach($source in $sources){$text=Get-Content -LiteralPath $source.FullName -Raw;foreach($m in [regex]::Matches($text,'(?m)^participant (Repositorio\w+)')){Require ($packages -match ('interface '+$m.Groups[1].Value+'\b')) ('Contrato nao declarado em pacotes: '+$m.Groups[1].Value)}}
-Require ($classes -match 'atualizarPerfilProprio') 'Perfil proprio ausente da classe'
-Require ($classes -match '\+expirar\(agora\)') 'Expiracao ausente da classe'
+Require ($classes -match '\+autenticar\(senha:\s*String\)\s*:\s*Boolean') 'Tipo de senha ausente em autenticar'
+Require ($classes -match '\+autoriza\(codigo:\s*String\)\s*:\s*Boolean') 'Tipo de codigo ausente em autoriza'
+Require ($classes -match '\+atualizarPerfilProprio\(nome:\s*String,\s*areas:\s*Set<AreaAtuacao>\)\s*:\s*void') 'Tipos ausentes em atualizarPerfilProprio'
+Require ($classes -match '\+contem\(intervalo:\s*Intervalo\)\s*:\s*Boolean') 'Tipo Intervalo ausente em contem'
+Require ($classes -match 'class Intervalo <<value object>>') 'Objeto de valor Intervalo nao declarado'
+Require ($classes -match '-inicio:\s*DateTime[\s\S]*?-fim:\s*DateTime') 'Atributos temporais do objeto Intervalo ausentes'
+Require ($classes -match '\+expirar\(agora:\s*DateTime\)\s*:\s*void') 'Tipo de agora ausente em expirar'
+$components=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\12_componentes.puml') -Raw
+foreach($name in @('ServicoAutenticacao','ServicoAutorizacao','IAutenticacao','IAutorizacao','GatewayNotificacao','Adaptadores SQL','Adaptador de e-mail')){Require ($components.Contains($name)) ('Contrato ou componente ausente: '+$name)}
+Require ($components -match 'SQL --> DB') 'Adaptador SQL sem acesso explicito ao banco'
+Require ($components -match 'EMAIL --> MAIL') 'Adaptador de e-mail sem provedor'
 $states=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\10_estados.puml') -Raw
 Require ($states -match 'PENDENTE --> EXPIRADO.*agora >= inicio') 'Guarda de expiracao ausente'
 Require ($states -notmatch 'CONFIRMADO --> EXPIRADO') 'Expiracao incorreta de confirmado'
 Write-Output 'OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF e 14 fontes UML'
-Write-Output 'OK: campos e tipos do dicionario, presenca no DER, contratos, rastreabilidade e estados verificados'
+Write-Output 'OK: campos e tipos do dicionario, presenca no DER, contratos tipados, Intervalo, componentes, rastreabilidade e estados verificados'
 Write-Output 'Limite: verificacao estatica, sem execucao de banco ou aplicacao'

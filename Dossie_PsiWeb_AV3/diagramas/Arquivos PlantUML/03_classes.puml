@@ -8,14 +8,14 @@ class Usuario {
   -senhaHash: String
   -status: StatusUsuario
   -criadoEm: DateTime
-  +autenticar(senha): Boolean
+  +autenticar(senha: String): Boolean
   +bloquear(): void
 }
 
 class Perfil {
   -id: Long
   -nome: String
-  +autoriza(codigo): Boolean
+  +autoriza(codigo: String): Boolean
 }
 
 class Permissao {
@@ -29,7 +29,7 @@ class Psicologo {
   -crp: String
   -ativo: Boolean
   +definirDisponibilidade(): void
-  +atualizarPerfilProprio(nome, areas): void
+  +atualizarPerfilProprio(nome: String, areas: Set<AreaAtuacao>): void
 }
 
 class Paciente {
@@ -52,11 +52,27 @@ class VinculoProfissional {
   +encerrar(): void
 }
 
+
+class Intervalo <<value object>> {
+  -inicio: DateTime
+  -fim: DateTime
+  +ehValido(): Boolean
+}
+note right of Intervalo
+  Objeto de valor imutável, sem identidade própria.
+  Invariante: inicio < fim.
+  Considera [inicio, fim) para sobreposição.
+  Disponibilidade.contem verifica que
+  o intervalo recebido cabe na janela.
+  Os atributos inicio/fim são persistidos
+  nas respectivas entidades, não nesta classe.
+end note
+
 class Disponibilidade {
   -id: Long
   -inicio: DateTime
   -fim: DateTime
-  +contem(intervalo): Boolean
+  +contem(intervalo: Intervalo): Boolean
 }
 
 class Agendamento {
@@ -67,7 +83,7 @@ class Agendamento {
   +confirmar(): void
   +cancelar(): void
   +marcarRealizado(): void
-  +expirar(agora): void
+  +expirar(agora: DateTime): void
 }
 
 class Atendimento {
@@ -136,6 +152,7 @@ Psicologo "1" -- "0..*" Agendamento
 Paciente "1" -- "0..*" Agendamento
 Agendamento "1" *-- "0..1" Atendimento
 Agendamento "1" *-- "0..*" Lembrete
+Disponibilidade ..> Intervalo : utiliza como parâmetro
 Usuario "0..1" -- "0..*" RegistroAuditoria
 @enduml
 

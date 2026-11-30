@@ -1,6 +1,6 @@
 # Relatório de verificação técnica do PsiWeb
 
-Revisão documental 1.5, realizada em 27 de novembro de 2026. A versão está destinada à verificação e validação do líder na branch av3-revisao-modelagem. A main não integra esta publicação.
+Revisão documental 1.6, complementada em 29 de novembro de 2026 (a revisão 1.5 foi realizada em 27/11). A versão está destinada à verificação e validação do líder na branch av3-revisao-modelagem. A main não integra esta publicação.
 
 ## Resultados desta revisão
 
@@ -18,7 +18,7 @@ Revisão documental 1.5, realizada em 27 de novembro de 2026. A versão está de
 | Regra de expiração | PENDENTE expira em agora maior ou igual ao início | Inspeção da guarda e conferência da classe |
 | Dossiê | Word aberto, sumário atualizado e PDF exportado para conferência | Conferência no Word e inspeção das páginas renderizadas |
 
-O ambiente de compilação utiliza Java OpenJDK 25 e PlantUML 1.2026.10. O SHA-256 do JAR utilizado é 05edfacdd4b09ddde01f9f27fcb2e13cd10fd38b8edb82e9a37b65ae43c392d0. O resultado textual da comparação estrutural está em resultado_consistencia.txt.
+A auditoria anterior utilizou Java OpenJDK 25 e PlantUML 1.2026.10. Nesta revisão 1.6, a checagem sintática das 14 fontes foi repetida em Java OpenJDK 21, utilizando o arquivo PlantUML 1.2026.10 incluído no pacote. O SHA-256 do JAR utilizado é 05edfacdd4b09ddde01f9f27fcb2e13cd10fd38b8edb82e9a37b65ae43c392d0. O resultado textual da comparação estrutural anterior está descrito em resultado_consistencia.txt; o verificador PowerShell atualizado ainda deve ser reexecutado no Windows do grupo.
 
 ## Correções verificadas
 
@@ -37,3 +37,13 @@ Não foram executados testes de autenticação real, concorrência, transações
 ## Conclusão para a apresentação
 
 As verificações executadas permitem apresentar a revisão como um conjunto de artefatos de análise e projeto conferidos. A equipe deverá preencher sua identificação e suas contribuições, validar as decisões com o líder e gravar o vídeo com pelo menos dois participantes. O roteiro em apresentacao/roteiro_pitch.md acompanha esta revisão.
+
+## Complemento executado na revisão 1.6 (29/11/2026)
+
+- Comparação entre main e `av3-revisao-modelagem`: a segunda contém requisitos adicionais e dossiê mais detalhado, sendo preservada como base. Não houve merge executado em repositório remoto.
+- `03_classes.puml`: cinco operações de domínio receberam tipos explícitos; `Intervalo` passou a existir como objeto de valor com início, fim e invariante temporal; o SQL permaneceu inalterado.
+- `12_componentes.puml`: interfaces de serviços, repositórios e gateway são apresentadas como requeridas/fornecidas; os adaptadores são os únicos a acessar MySQL e serviço externo. O desenho agrupa alguns contratos apenas para a legibilidade da figura; o catálogo e o diagrama de pacotes preservam as interfaces individuais.
+- **PlantUML**: 14 fontes verificadas sintaticamente com PlantUML 1.2026.10 / OpenJDK 21, sem falhas. As figuras 3 e 12 foram regeneradas e os novos arquivos PNG são idênticos aos dados incorporados no DOCX.
+- **Word / PDF**: as figuras 3 e 12 e suas explicações foram substituídas. O critério CA-RNF-006, a revisão de arquitetura, o sumário e a paginação foram conferidos após renderização em 49 páginas.
+- **Verificador de consistência**: a expressão de busca da operação `expirar(agora: DateTime)` e as verificações de outras assinaturas, Intervalo e componentes foram atualizadas no PowerShell. **O PowerShell não foi executado nesta sessão**, portanto sua execução permanece pendente no Windows do grupo.
+- **Banco**: o DDL vigente não foi modificado nesta revisão. O teste de 4/4 verificações estruturais anterior ocorreu no MariaDB para versão anterior do esquema; não é apresentado como teste da versão revisada.

@@ -1,6 +1,6 @@
 # Conferência da entrega AV3
 
-Data da conferência: 27 de novembro de 2026. Base documental: enunciado AV3-AOO (2).docx enviado pelo grupo, dossiê na revisão 1.5 e artefatos da branch av3-revisao-modelagem.
+Data da revisão complementar: 29 de novembro de 2026. Base documental: enunciado AV3-AOO (2).docx enviado pelo grupo, dossiê na revisão 1.6 e artefatos da branch av3-revisao-modelagem.
 
 ## Parecer
 
@@ -16,14 +16,14 @@ A entrega ainda exige ajustes de detalhamento e conferência de leitura dos diag
 | Interessados, atores e glossário | Dossiê e contexto | Documentado |
 | Requisitos e critérios verificáveis | 15 RF, 7 RNF, 10 regras e critérios de aceite | Documentado |
 | Casos de uso com condições, fluxos e exceções | 9 casos textuais e diagrama 02 | Documentado; a validação das decisões permanece com o grupo |
-| Classes com atributos, operações, tipos e multiplicidades | Diagrama 03 | Parcial no detalhamento: senha, codigo, nome, areas, intervalo e agora aparecem como parâmetros sem tipo explícito. Recomenda-se explicitar os tipos e sincronizar fonte, PNG e figura do dossiê |
+| Classes com atributos, operações, tipos e multiplicidades | Diagrama 03 | Corrigido na revisão 1.6: parâmetros explicitamente tipados, Intervalo definido como objeto de valor e Figura 3 atualizada |
 | Objetos e ligações de um cenário | Diagrama 04 | Cenário fictício presente e compatível com os vínculos representados |
 | Pelo menos três sequências críticas | Diagramas 05, 06 e 07 | Três sequências presentes: autenticação, agenda e atendimento |
 | Comunicação | Diagrama 08 | Colaboração numerada presente; a leitura em página reduzida exige ampliação |
 | Atividades com decisões, paralelismo e responsabilidades | Diagrama 09 | Raias, decisões e verificações paralelas presentes |
 | Estados e transições | Diagrama 10 | Estados de agendamento e guarda de expiração presentes |
 | Pacotes e dependências | Diagrama 11 | Contratos de repositório e gateway declarados na aplicação, com dependências dos adaptadores |
-| Componentes, interfaces e dependências | Diagrama 12 e catálogo de contratos | Parcial: componentes e dependências presentes. As interfaces estão explícitas em pacotes e no catálogo, mas precisam ser explicitadas também na visão de componentes, com contratos requeridos e fornecidos |
+| Componentes, interfaces e dependências | Diagrama 12 e catálogo de contratos | Corrigido na revisão 1.6: serviços, contratos requeridos/fornecidos e adaptadores identificados no diagrama de componentes; repositórios agrupados somente na representação gráfica |
 | Implantação | Diagrama 13 | Nós, artefatos e canais protegidos presentes |
 | Persistência relacional, chaves e dicionário | Diagrama 14, DDL, dicionário e mapeamento no dossiê | Conferência estática passou: 15 tabelas, 57 campos, 16 chaves estrangeiras e 2 CHECKs |
 | Rastreabilidade completa | matriz_rastreabilidade.csv | 22 linhas, com requisito, caso de uso, classe, persistência, interação, qualidade e teste conceitual preenchidos |
@@ -31,7 +31,7 @@ A entrega ainda exige ajustes de detalhamento e conferência de leitura dos diag
 | Qualidade do produto | Seção 9 e matriz | Sete características selecionadas e critérios propostos. A execução dos critérios depende de implementação ou protótipo quando aplicável |
 | Normas e processo | Seções 9, 10 e 13 | Referências históricas e atuais distinguidas, autoavaliação e ciclo de vida documentados. A aplicação resumida de qualidade em uso pode ser fortalecida com contexto da tarefa, indicadores e forma de avaliação |
 | Fontes editáveis e exportações legíveis | 14 arquivos PUML e 14 PNGs | Fontes e PNGs correspondentes. Sem erro de renderização aparente na inspeção visual. Os diagramas 02, 03, 06, 08, 11 e 14 exigem cuidado com a redução no dossiê ou no vídeo |
-| Dossiê organizado | Um DOCX e um PDF na revisão 1.5 | Versão vigente identificada. A organização não equivale a uma certificação de conformidade ABNT |
+| Dossiê organizado | Um DOCX e um PDF na revisão 1.6 | Versão vigente identificada. A organização não equivale a uma certificação de conformidade ABNT |
 | Histórico e organização do repositório | README, documentação e histórico Git | Uma versão vigente de cada artefato, com versões superadas recuperáveis no histórico Git |
 | Identificação e relatório de participação | Campos reservados no dossiê | Pendente de preenchimento pelo grupo, conforme combinado |
 | Vídeo com pelo menos dois alunos | Roteiro em apresentacao | Roteiro disponível; gravação e conferência pendentes. Seis a sete minutos são uma sugestão do roteiro, não exigência identificada no enunciado |
@@ -74,3 +74,9 @@ Não foram executados testes funcionais, de concorrência, acessibilidade ou int
 ## Controle da revisão
 
 A organização mantém uma única versão vigente de cada material. Os commits registram as retiradas e atualizações, preservando as versões anteriores no histórico Git. A revisão permanece na branch av3-revisao-modelagem. A incorporação à main depende da verificação e validação do líder.
+
+## Atualização complementar em 29/11/2026
+
+A revisão 1.6 corrige `03_classes.puml` e `12_componentes.puml`, regenera `03_classes.png` e `12_componentes.png`, substitui as figuras correspondentes no Word e atualiza as descrições e o critério CA-RNF-006. `Intervalo` é um objeto de valor, não uma nova entidade persistente. O agrupamento `Repositorios` na Figura 12 é visual; os oito contratos efetivos estão individualizados no diagrama de pacotes.
+
+Nesta revisão foi executada a compilação PlantUML em ambiente Java 21 e foi conferida a presença dos 14 PNGs e das suas fontes. O script `verificar_consistencia.ps1` foi ajustado, mas **deve ser novamente executado em PowerShell no Windows** para confirmar os testes específicos do ambiente de entrega. Não houve execução do DDL MySQL nem de uma aplicação. As fotografias de teste do MariaDB referem-se à estrutura anterior ao acréscimo de `PROCESSANDO`.
