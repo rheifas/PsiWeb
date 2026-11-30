@@ -1,0 +1,21 @@
+@startuml
+node "Dispositivo do usuário" as Client {
+  artifact "Navegador Web"
+}
+
+node "Servidor de aplicação" as Server {
+  artifact "PsiWeb API"
+  artifact "Aplicação web"
+}
+
+node "Servidor de dados" as Data {
+  database "MySQL"
+}
+
+cloud "Serviço externo de e-mail" as Mail
+
+Client -- Server : HTTPS/TLS
+Server -- Data : conexão autenticada/TLS
+Server -- Mail : HTTPS/TLS
+@enduml
+

@@ -1,0 +1,109 @@
+@startuml
+hide circle
+skinparam linetype ortho
+left to right direction
+entity usuario {
+  id : BIGINT PK
+  email : VARCHAR(180) UNIQUE NOT NULL
+  senha_hash : VARCHAR(255) NOT NULL
+  status : ENUM(ATIVO,BLOQUEADO,INATIVO) NOT NULL
+  criado_em : DATETIME NOT NULL
+}
+entity perfil {
+  id : BIGINT PK
+  nome : VARCHAR(60) UNIQUE NOT NULL
+}
+entity permissao {
+  id : BIGINT PK
+  codigo : VARCHAR(80) UNIQUE NOT NULL
+}
+entity usuario_perfil {
+  usuario_id : BIGINT PK FK
+  perfil_id : BIGINT PK FK
+}
+entity perfil_permissao {
+  perfil_id : BIGINT PK FK
+  permissao_id : BIGINT PK FK
+}
+entity psicologo {
+  id : BIGINT PK
+  usuario_id : BIGINT UNIQUE FK NULL
+  nome : VARCHAR(140) NOT NULL
+  crp : VARCHAR(30) UNIQUE NOT NULL
+  ativo : BOOLEAN NOT NULL
+}
+entity paciente {
+  id : BIGINT PK
+  usuario_id : BIGINT UNIQUE FK NULL
+  nome : VARCHAR(140) NOT NULL
+  contato : VARCHAR(180) NULL
+  status : ENUM(ATIVO,INATIVO) NOT NULL
+}
+entity area_atuacao {
+  id : BIGINT PK
+  nome : VARCHAR(100) UNIQUE NOT NULL
+}
+entity psicologo_area {
+  psicologo_id : BIGINT PK FK
+  area_id : BIGINT PK FK
+}
+entity vinculo_profissional {
+  id : BIGINT PK
+  psicologo_id : BIGINT FK NOT NULL
+  paciente_id : BIGINT FK NOT NULL
+  ativo : BOOLEAN NOT NULL
+  criado_em : DATETIME NOT NULL
+}
+entity disponibilidade {
+  id : BIGINT PK
+  psicologo_id : BIGINT FK NOT NULL
+  inicio : DATETIME NOT NULL
+  fim : DATETIME NOT NULL
+}
+entity agendamento {
+  id : BIGINT PK
+  psicologo_id : BIGINT FK NOT NULL
+  paciente_id : BIGINT FK NOT NULL
+  inicio : DATETIME NOT NULL
+  fim : DATETIME NOT NULL
+  status : ENUM(PENDENTE,CONFIRMADO,CANCELADO,REALIZADO,EXPIRADO) NOT NULL
+}
+entity atendimento {
+  id : BIGINT PK
+  agendamento_id : BIGINT UNIQUE FK NOT NULL
+  registrado_em : DATETIME NOT NULL
+  status : VARCHAR(30) NOT NULL
+}
+entity lembrete {
+  id : BIGINT PK
+  agendamento_id : BIGINT FK NOT NULL
+  envio_previsto : DATETIME NOT NULL
+  enviado_em : DATETIME NULL
+  status : ENUM(PENDENTE,PROCESSANDO,ENVIADO,FALHOU,CANCELADO) NOT NULL
+}
+entity registro_auditoria {
+  id : BIGINT PK
+  usuario_id : BIGINT FK NULL
+  acao : VARCHAR(80) NOT NULL
+  entidade : VARCHAR(80) NOT NULL
+  entidade_id : BIGINT NULL
+  instante : DATETIME NOT NULL
+}
+usuario ||--o{ usuario_perfil
+perfil ||--o{ usuario_perfil
+perfil ||--o{ perfil_permissao
+permissao ||--o{ perfil_permissao
+usuario |o--o| psicologo
+usuario |o--o| paciente
+psicologo ||--o{ vinculo_profissional
+paciente ||--o{ vinculo_profissional
+psicologo ||--o{ disponibilidade
+psicologo ||--o{ agendamento
+paciente ||--o{ agendamento
+agendamento ||--o| atendimento
+agendamento ||--o{ lembrete
+usuario |o--o{ registro_auditoria
+psicologo ||--o{ psicologo_area
+area_atuacao ||--o{ psicologo_area
+@enduml
+

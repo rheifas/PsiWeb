@@ -1,0 +1,37 @@
+@startuml
+title PsiWeb organização dos pacotes e contratos
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+package "apresentacao" as UI {
+}
+package aplicacao as APP {
+  interface RepositorioUsuario
+  interface RepositorioPsicologo
+  interface RepositorioPaciente
+  interface RepositorioVinculoProfissional
+  interface RepositorioDisponibilidade
+  interface RepositorioAgendamento
+  interface RepositorioAtendimento
+  interface RepositorioLembrete
+  interface GatewayNotificacao
+}
+package "dominio" as DOM {
+}
+package "infraestrutura.persistencia" as DB {
+}
+package "infraestrutura.notificacoes" as NOT {
+}
+UI ..> APP : solicita casos de uso
+APP ..> DOM : usa entidades e regras
+DB ..> APP : implementa repositórios
+DB ..> DOM : mapeia entidades
+NOT ..> APP : implementa GatewayNotificacao
+note bottom of APP
+  Serviços e repositórios usam os mesmos nomes
+  nas sequências e no catálogo de contratos.
+  Aplicação depende das interfaces.
+  Infraestrutura fornece os adaptadores.
+end note
+@enduml
+
