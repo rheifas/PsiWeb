@@ -1,9 +1,9 @@
 @startuml
 actor Usuario
 boundary InterfaceWeb
-control AutenticacaoService
-control AutorizacaoService
-database UsuarioRepository
+control ServicoAutenticacao as AutenticacaoService
+control ServicoAutorizacao as AutorizacaoService
+participant RepositorioUsuario as UsuarioRepository <<interface>>
 Usuario -> InterfaceWeb : informar credenciais
 InterfaceWeb -> AutenticacaoService : autenticar(email, senha)
 AutenticacaoService -> UsuarioRepository : buscarPorEmail(email)
@@ -18,3 +18,4 @@ else inválidas ou bloqueado
 end
 InterfaceWeb --> Usuario : resposta
 @enduml
+

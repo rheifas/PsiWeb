@@ -1,39 +1,64 @@
 @startuml
-actor Atendente
+hide footbox
+actor "Usuário autorizado" as Ator
 boundary InterfaceWeb
-control AgendaService
-control AutorizacaoService
-database VinculoProfissionalRepository
-database DisponibilidadeRepository
-database AgendamentoRepository
+control ServicoAgenda as Agenda
+control ServicoAutorizacao as Aut
+participant RepositorioPaciente as Pacientes <<interface>>
+participant RepositorioVinculoProfissional as Vinculos <<interface>>
+participant RepositorioDisponibilidade as Janelas <<interface>>
+participant RepositorioAgendamento as Agendamentos <<interface>>
 
-Atendente -> InterfaceWeb : solicitar agendamento
-InterfaceWeb -> AgendaService : agendar(ator, psicologo, paciente, intervalo)
-AgendaService -> AutorizacaoService : validarPermissao(ator, operacao)
-AutorizacaoService --> AgendaService : autorizado?
-alt autorizado
-  AgendaService -> VinculoProfissionalRepository : verificarVinculoAtivo(psicologo, paciente)
-  VinculoProfissionalRepository --> AgendaService : vinculoAtivo?
-  alt vinculo ativo
-    AgendaService -> DisponibilidadeRepository : verificarDisponibilidade(psicologo, intervalo)
-    DisponibilidadeRepository --> AgendaService : janelaValida?
-    AgendaService -> AgendamentoRepository : verificarConflito(psicologo, intervalo)
-    AgendamentoRepository --> AgendaService : conflito?
-    alt janela valida e sem conflito
-      AgendaService -> AgendamentoRepository : salvar(agendamento PENDENTE)
-      AgendamentoRepository --> AgendaService : agendamento criado
-      AgendaService --> InterfaceWeb : criacao confirmada
-    else horario indisponivel ou conflito
-      AgendaService --> InterfaceWeb : rejeicao justificada
+alt Criar agendamento por administrador, atendente ou psicólogo
+  Ator -> InterfaceWeb : solicitar agendamento
+  InterfaceWeb -> Agenda : agendar(ator, psicologo, paciente, intervalo)
+  Agenda -> Aut : validarPermissao(ator, operacao)
+  Aut --> Agenda : autorizado?
+  alt autorizado
+    Agenda -> Vinculos : verificarVinculoAtivo(psicologo, paciente)
+    Vinculos --> Agenda : vinculoAtivo?
+    Agenda -> Janelas : verificarDisponibilidade(psicologo, intervalo)
+    Janelas --> Agenda : janelaValida?
+    Agenda -> Agendamentos : verificarConflito(psicologo, intervalo)
+    Agendamentos --> Agenda : conflito?
+    alt vinculo ativo, inicio futuro, janela válida e sem conflito
+      group Transação com rechecagem de conflito
+        Agenda -> Agendamentos : salvar(agendamento PENDENTE)
+        Agendamentos --> Agenda : agendamento criado
+      end
+      Agenda --> InterfaceWeb : criação confirmada
+    else condição de negócio inválida
+      Agenda --> InterfaceWeb : rejeição justificada
     end
-  else vinculo inexistente ou inativo
-    AgendaService --> InterfaceWeb : vinculo nao autorizado
+  else permissão insuficiente
+    Agenda --> InterfaceWeb : acesso negado
   end
-else permissao insuficiente
-  AgendaService --> InterfaceWeb : acesso negado
+else Consultar própria agenda como paciente
+  Ator -> InterfaceWeb : consultar minha agenda(periodo)
+  InterfaceWeb -> Agenda : consultarPropriaAgenda(ator, periodo)
+  Agenda -> Aut : validarPermissao(ator, CONSULTAR_PROPRIA_AGENDA)
+  Aut --> Agenda : autorizado?
+  alt autorizado
+    Agenda -> Pacientes : buscarPorUsuario(ator.id)
+    Pacientes --> Agenda : paciente vinculado à conta ou ausente
+    alt paciente identificado e periodo válido
+      Agenda -> Agendamentos : listarPorPaciente(paciente.id, periodo)
+      Agendamentos --> Agenda : somente agendamentos próprios
+      Agenda --> InterfaceWeb : resumo administrativo ou lista vazia
+    else sem cadastro vinculado ou periodo inválido
+      Agenda --> InterfaceWeb : consulta recusada
+    end
+  else permissão insuficiente
+    Agenda --> InterfaceWeb : acesso negado
+  end
 end
-InterfaceWeb --> Atendente : resultado
-note over AgendaService,AgendamentoRepository
-  Revalidar conflito dentro de transacao na implementacao futura.
+InterfaceWeb --> Ator : resultado
+
+note over Agenda,Agendamentos
+  O identificador do paciente é obtido da conta autenticada.
+  Nunca utilizar pacienteId arbitrário enviado pela interface.
+  RN-009: confirmar exige agora < inicio; caso contrário,
+  PENDENTE transita para EXPIRADO de forma atômica.
 end note
 @enduml
+

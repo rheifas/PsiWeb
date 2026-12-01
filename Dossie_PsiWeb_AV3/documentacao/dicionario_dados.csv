@@ -49,10 +49,11 @@ lembrete;id;BIGINT;Não;PK;—;AUTO_INCREMENT;Lembrete.id;Identificador/associa�
 lembrete;agendamento_id;BIGINT;Não;FK → agendamento(id);—;—;associação com Agendamento;Identificador/associação conforme classe e DDL.
 lembrete;envio_previsto;DATETIME;Não;—;—;índice: idx_lembrete_fila;Lembrete.envioPrevisto;"Atributo do domínio; sem regra adicional no DDL."
 lembrete;enviado_em;DATETIME;Sim;—;—;—;Lembrete.enviadoEm;Pode ser NULL quando o envio ainda não ocorreu.
-lembrete;status;ENUM('PENDENTE','ENVIADO','FALHOU','CANCELADO');Não;—;'PENDENTE';índice: idx_lembrete_fila | domínio definido em ENUM;Lembrete.status;Estado controlado pelo domínio StatusLembrete.
+lembrete;status;ENUM('PENDENTE','PROCESSANDO','ENVIADO','FALHOU','CANCELADO');Não;—;'PENDENTE';índice: idx_lembrete_fila | domínio definido em ENUM;Lembrete.status;Estado controlado pelo domínio StatusLembrete.
 registro_auditoria;id;BIGINT;Não;PK;—;AUTO_INCREMENT;RegistroAuditoria.id;Identificador/associação conforme classe e DDL.
 registro_auditoria;usuario_id;BIGINT;Sim;FK → usuario(id);—;—;associação com Usuario;Pode ser nulo se o evento não puder ser atribuído a uma conta.
 registro_auditoria;acao;VARCHAR(80);Não;—;—;—;RegistroAuditoria.acao;"Atributo do domínio; sem regra adicional no DDL."
 registro_auditoria;entidade;VARCHAR(80);Não;—;—;—;RegistroAuditoria.entidade;"Atributo do domínio; sem regra adicional no DDL."
 registro_auditoria;entidade_id;BIGINT;Sim;—;—;—;RegistroAuditoria.entidadeId;"Identificador do registro-alvo pode ser NULL; não possui FK polimórfica."
 registro_auditoria;instante;DATETIME;Não;—;CURRENT_TIMESTAMP;—;RegistroAuditoria.instante;Registro do horário por padrão do banco.
+

@@ -79,7 +79,7 @@ entity lembrete {
   agendamento_id : BIGINT FK NOT NULL
   envio_previsto : DATETIME NOT NULL
   enviado_em : DATETIME NULL
-  status : ENUM(PENDENTE,ENVIADO,FALHOU,CANCELADO) NOT NULL
+  status : ENUM(PENDENTE,PROCESSANDO,ENVIADO,FALHOU,CANCELADO) NOT NULL
 }
 entity registro_auditoria {
   id : BIGINT PK
@@ -106,3 +106,4 @@ usuario |o--o{ registro_auditoria
 psicologo ||--o{ psicologo_area
 area_atuacao ||--o{ psicologo_area
 @enduml
+

@@ -1,31 +1,82 @@
 @startuml
-component "Interface Web" as Web
-component "API REST" as API
-component "Servico de Identidade" as ID
-component "Servico de Agenda" as AG
-component "Servico de Atendimento" as AT
-component "Servico de Notificacoes" as NF
-component "Disparador programado" as Scheduler
-database "MySQL" as DB
-cloud "Gateway de e-mail" as Mail
+scale 1.8
+left to right direction
+title PsiWeb - servicos individualizados e contratos
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 15
 
-Web --> API : HTTPS
-API --> ID : operacoes de acesso
-API --> AG : agendamentos
-API --> AT : atendimentos
-AG --> NF : programar lembrete
-Scheduler --> NF : processar lembretes vencidos
-ID --> DB : repositorio
-AG --> DB : repositorio
-AT --> DB : repositorio
-NF --> DB : ler elegibilidade e registrar resultado
-NF --> Mail : solicitar envio minimo via TLS
-note right of Scheduler
-  Disparador temporal interno,
-  nao e um servico externo adicional.
+component "Interface Web" as WEB
+component "API REST" as API
+package "Aplicação" {
+  component "ServicoAutenticacao" as AUTH
+  component "ServicoAutorizacao" as AUTZ
+  component "ServicoGestaoAcesso" as ACCESS
+  component "ServicoCadastro" as CAD
+  component "ServicoAgenda" as AGEN
+  component "ServicoAtendimento" as ATT
+  component "ServicoNotificacoes" as NOTIF
+  component "Disparador programado" as TIMER
+}
+package "Portas declaradas na aplicação" {
+  interface "IAutenticacao" as IA
+  interface "IAutorizacao" as IZ
+  interface "IAdminAcesso" as IACCESS
+  interface "ICadastro" as ICAD
+  interface "IAgenda" as IAGEN
+  interface "IAtendimento" as IATT
+  interface "INotificacoes" as INOT
+  interface "Repositorios (8 contratos)" as IR
+  interface "GatewayNotificacao" as GN
+}
+package "Infraestrutura" {
+  component "Adaptadores SQL" as SQL
+  component "Adaptador de e-mail" as EMAIL
+}
+database "MySQL" as DB
+cloud "Provedor externo de e-mail" as MAIL
+
+WEB --> API : HTTPS
+API ..> IA : requer
+API ..> IACCESS : requer
+API ..> ICAD : requer
+API ..> IAGEN : requer
+API ..> IATT : requer
+AUTH ..|> IA
+AUTZ ..|> IZ
+ACCESS ..|> IACCESS
+CAD ..|> ICAD
+AGEN ..|> IAGEN
+ATT ..|> IATT
+NOTIF ..|> INOT
+AUTH ..> IR : requer
+AUTZ ..> IR : requer
+ACCESS ..> IR : requer
+CAD ..> IR : requer
+AGEN ..> IR : requer
+ATT ..> IR : requer
+NOTIF ..> IR : requer
+ACCESS ..> IZ : autorização administrativa
+CAD ..> IZ : autorização
+AGEN ..> IZ : autorização
+ATT ..> IZ : autorização
+AGEN ..> INOT : programa lembrete após confirmar
+NOTIF ..> GN : envio externo mínimo
+TIMER ..> IAGEN : expirar pendentes
+TIMER ..> INOT : processar lembretes
+SQL ..|> IR : fornece
+EMAIL ..|> GN : fornece
+SQL --> DB : consultas / transações
+EMAIL --> MAIL : TLS
+note bottom of IR
+  Oito contratos de repositorio na UML de pacotes
+  e no catalogo de contratos da aplicacao.
+  Agrupamento somente para legibilidade.
 end note
-note right of NF
-  Enviar apenas se agendamento
-  confirmado; sem dados clinicos.
+note bottom of NOTIF
+  Um lembrete PENDENTE por agendamento confirmado.
+  PENDENTE -> PROCESSANDO -> ENVIADO/FALHOU;
+  inelegivel -> CANCELADO; sem reenvio automatico.
 end note
 @enduml

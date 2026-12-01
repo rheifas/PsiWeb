@@ -1,10 +1,10 @@
 @startuml
 actor Psicologo
 boundary InterfaceWeb
-control AtendimentoService
-control AutorizacaoService
-database AgendamentoRepository
-database AtendimentoRepository
+control ServicoAtendimento as AtendimentoService
+control ServicoAutorizacao as AutorizacaoService
+participant RepositorioAgendamento as AgendamentoRepository <<interface>>
+participant RepositorioAtendimento as AtendimentoRepository <<interface>>
 
 Psicologo -> InterfaceWeb : concluir atendimento
 InterfaceWeb -> AtendimentoService : registrar(ator, agendamentoId)
@@ -31,3 +31,4 @@ else usuario sem vinculo/permissao
 end
 InterfaceWeb --> Psicologo : resultado
 @enduml
+

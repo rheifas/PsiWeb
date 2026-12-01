@@ -32,7 +32,7 @@ if errorlevel 1 (
 
 set "PROJETO=%~dp0.."
 set "ORIGEM=%PROJETO%\diagramas\Arquivos PlantUML"
-set "DESTINO=%~dp0plantuml_renderizados"
+set "DESTINO=%PROJETO%\diagramas\Exportacoes"
 
 if not exist "%ORIGEM%" (
   echo ERRO: pasta de origem nao encontrada: "%ORIGEM%"
@@ -48,12 +48,12 @@ for %%F in ("%ORIGEM%\*.puml") do (
   set /a TOTAL+=1
   echo.
   echo [!TOTAL!] Verificando %%~nxF
-  java -jar "%JAR%" -checkonly "%%~fF"
+  java -jar "%JAR%" -charset UTF-8 -checkonly "%%~fF"
   if errorlevel 1 (
     echo ERRO de verificacao em %%~nxF
     set /a FALHAS+=1
   ) else (
-    java -jar "%JAR%" -tpng -o "%DESTINO%" "%%~fF"
+    java -jar "%JAR%" -charset UTF-8 -tpng -o "%DESTINO%" "%%~fF"
     if errorlevel 1 (
       echo ERRO ao gerar PNG de %%~nxF
       set /a FALHAS+=1
@@ -71,6 +71,6 @@ for %%F in ("%ORIGEM%\*.puml") do (
 echo.
 echo Total de fontes: !TOTAL!
 echo Falhas detectadas: !FALHAS!
-if not "!TOTAL!"=="14" echo AVISO: esperadas 14 fontes PlantUML.
+if not "!TOTAL!"=="14" exit /b 1
 if !FALHAS! GTR 0 exit /b 1
 exit /b 0

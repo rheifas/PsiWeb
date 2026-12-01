@@ -1,4 +1,8 @@
 @startuml
+scale 1.8
+skinparam defaultFontSize 20
+skinparam shadowing false
+
 object "psicologa01:Psicologo" as P {
   id = 10
   nome = "Ana (fictício)"
@@ -30,3 +34,4 @@ P -- A
 C -- A
 A -- L
 @enduml
+

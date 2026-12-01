@@ -1,0 +1,9 @@
+EXECUCAO DA REVISAO 1.8 (01/12/2026): verificar_consistencia.ps1 em PowerShell 7.4.6 (Linux)
+OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF, 10 RN e 14 fontes UML
+OK: campos e tipos do dicionario, presenca no DER, contratos tipados, Intervalo, componentes, rastreabilidade e estados verificados
+Limite: verificacao estatica, sem execucao de banco ou aplicacao
+Controle negativo: com uma linha removida do dicionario de dados (copia descartavel), o script interrompeu com erro, como esperado.
+
+EVIDENCIA ANTERIOR (revisao 1.7, executada pelo grupo no Windows em 30/11/2026):
+OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF e 14 fontes UML
+Pendente apenas: repetir no Windows PowerShell 5.1, se o grupo quiser evidencia no ambiente Windows.

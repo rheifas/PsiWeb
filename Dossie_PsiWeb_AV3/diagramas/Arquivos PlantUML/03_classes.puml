@@ -1,4 +1,5 @@
 @startuml
+scale 1.8
 skinparam classAttributeIconSize 0
 hide circle
 
@@ -8,14 +9,19 @@ class Usuario {
   -senhaHash: String
   -status: StatusUsuario
   -criadoEm: DateTime
-  +autenticar(senha): Boolean
+  +autenticar(senha: String): Boolean
   +bloquear(): void
+  +ativar(): void
+  +atribuirPerfil(perfil: Perfil): void
+  +revogarPerfil(perfil: Perfil): void
 }
 
 class Perfil {
   -id: Long
   -nome: String
-  +autoriza(codigo): Boolean
+  +autoriza(codigo: String): Boolean
+  +concederPermissao(permissao: Permissao): void
+  +revogarPermissao(permissao: Permissao): void
 }
 
 class Permissao {
@@ -28,7 +34,8 @@ class Psicologo {
   -nome: String
   -crp: String
   -ativo: Boolean
-  +definirDisponibilidade(): void
+  +definirDisponibilidade(intervalo: Intervalo): void
+  +atualizarPerfilProprio(nome: String, areas: Set<AreaAtuacao>): void
 }
 
 class Paciente {
@@ -51,11 +58,27 @@ class VinculoProfissional {
   +encerrar(): void
 }
 
+
+class Intervalo <<value object>> {
+  -inicio: DateTime
+  -fim: DateTime
+  +ehValido(): Boolean
+}
+note right of Intervalo
+  Objeto de valor imutável, sem identidade própria.
+  Invariante: inicio < fim.
+  Considera [inicio, fim) para sobreposição.
+  Disponibilidade.contem verifica que
+  o intervalo recebido cabe na janela.
+  Os atributos inicio/fim são persistidos
+  nas respectivas entidades, não nesta classe.
+end note
+
 class Disponibilidade {
   -id: Long
   -inicio: DateTime
   -fim: DateTime
-  +contem(intervalo): Boolean
+  +contem(intervalo: Intervalo): Boolean
 }
 
 class Agendamento {
@@ -66,6 +89,8 @@ class Agendamento {
   +confirmar(): void
   +cancelar(): void
   +marcarRealizado(): void
+  +expirar(agora: DateTime): void
+  +obterIntervalo(): Intervalo
 }
 
 class Atendimento {
@@ -81,6 +106,9 @@ class Lembrete {
   -enviadoEm: DateTime [0..1]
   -status: StatusLembrete
   +marcarEnviado(): void
+  +iniciarProcessamento(): void
+  +marcarFalha(): void
+  +cancelar(): void
 }
 
 enum StatusUsuario {
@@ -104,6 +132,7 @@ enum StatusAgendamento {
 
 enum StatusLembrete {
   PENDENTE
+  PROCESSANDO
   ENVIADO
   FALHOU
   CANCELADO
@@ -118,6 +147,16 @@ class RegistroAuditoria {
   +registrar(): void
 }
 
+note left of Usuario
+  RF-002: ativar/bloquear são mudanças auditadas.
+  RF-003: atribuição de perfil é coordenada
+  por ServicoGestaoAcesso após autorização.
+  Concessões individuais pertencem a Perfil.
+end note
+note left of Agendamento
+  RF-008: obterIntervalo usa inicio/fim
+  persistidos no agendamento; nao cria tabela.
+end note
 Usuario "0..1" -- "0..1" Psicologo : conta profissional
 Usuario "0..1" -- "0..1" Paciente : acesso opcional
 Usuario "*" -- "*" Perfil : atribuição
@@ -130,5 +169,8 @@ Psicologo "1" -- "0..*" Agendamento
 Paciente "1" -- "0..*" Agendamento
 Agendamento "1" *-- "0..1" Atendimento
 Agendamento "1" *-- "0..*" Lembrete
+Disponibilidade ..> Intervalo : utiliza como parâmetro
+Agendamento ..> Intervalo : retorna objeto de valor
 Usuario "0..1" -- "0..*" RegistroAuditoria
 @enduml
+
