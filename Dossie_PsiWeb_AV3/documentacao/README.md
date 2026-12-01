@@ -32,9 +32,9 @@ Na revisão **1.6**, a modelagem consolidou parâmetros tipados nas operações,
 ## Limites e providências finais
 
 - A compilação do PlantUML e a inspeção das imagens não comprovam correção funcional de um sistema.
-- O verificador PowerShell da revisão 1.7 passou no Windows em 30/11/2026; o script ampliado da revisão 1.8 ainda precisa de nova execução documentada no ambiente do grupo; a execução revisada do DDL em MySQL não foi comprovada no pacote.
-- O quadro da equipe na seção 14 deve refletir as contribuições efetivamente realizadas. A participação no vídeo só deve ser registrada como realizada depois da gravação.
-- O vídeo-pitch exige pelo menos **dois integrantes falando** e deve corresponder aos artefatos efetivamente entregues.
+- O verificador PowerShell da revisão 1.7 passou no Windows em 30/11/2026. Em 01/12/2026, os scripts da revisão 1.8 passaram em PowerShell 7.4 e o DDL 1.8 passou em MySQL 8.0.33 e 9.7.4 (ver `validacao/resultado_mysql.txt`).
+- O quadro da equipe na seção 14 registra as funções e atuações de cada integrante. O vídeo-pitch foi gravado em 01/12/2026, com Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão falando.
+- O vídeo-pitch atende à exigência de pelo menos **dois integrantes falando** e segue o roteiro v1.8 e os slides alinhados ao dossiê 1.8.
 - A incorporação à `main` deve ocorrer somente após a revisão da branch `av3-revisao-modelagem`.
 
 Consulte o [README da raiz](../../README.md) para visão geral, procedimentos de verificação e checklist da entrega.
@@ -42,4 +42,4 @@ Consulte o [README da raiz](../../README.md) para visão geral, procedimentos de
 
 ## Revisão documental 1.8
 
-A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. A verificação estática local deverá ser repetida com o validador atualizado. A participação efetiva no vídeo permanece pendente até a gravação.
+A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. A verificação estática local deverá ser repetida com o validador atualizado. O vídeo-pitch foi gravado em 01/12/2026.

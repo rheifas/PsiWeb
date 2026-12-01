@@ -1,12 +1,12 @@
 # Conferência da entrega AV3
 
-Data da revisão complementar: 29 de novembro de 2026. Base documental: enunciado AV3-AOO (2).docx enviado pelo grupo, dossiê na revisão 1.6 e artefatos da branch av3-revisao-modelagem.
+Data da última atualização: 1º de dezembro de 2026 (revisão 1.8). Base documental: enunciado AV3-AOO (2).docx enviado pelo grupo, dossiê na revisão 1.8 e artefatos da branch av3-revisao-modelagem. A conferência original foi feita em 29/11/2026 sobre a revisão 1.6; as linhas da tabela abaixo foram atualizadas para a revisão 1.8 onde indicado.
 
 ## Parecer
 
 O conjunto contempla os tipos de artefatos solicitados, incluindo três sequências críticas. As 14 fontes passam na verificação sintática e os 14 PNGs são idênticos, byte a byte, às imagens regeneradas nesta auditoria com PlantUML 1.2026.10 e UTF-8. Isso comprova a correspondência das exportações com as fontes conferidas. Não comprova, isoladamente, a correção semântica integral da UML ou a aprovação do trabalho pelo professor.
 
-A entrega ainda exige ajustes de detalhamento e conferência de leitura dos diagramas densos, além da identificação e participação dos integrantes, da validação do líder e do vídeo. O dossiê e suas figuras foram preservados neste pacote de organização, sem introduzir figuras externas diferentes das incorporadas no documento.
+A entrega ainda exige ajustes de detalhamento e conferência de leitura dos diagramas densos, além da validação do líder. A identificação e a participação dos integrantes foram registradas no dossiê a partir da revisão 1.7. O dossiê e suas figuras foram preservados neste pacote de organização, sem introduzir figuras externas diferentes das incorporadas no documento.
 
 ## Confronto com o enunciado
 
@@ -31,10 +31,10 @@ A entrega ainda exige ajustes de detalhamento e conferência de leitura dos diag
 | Qualidade do produto | Seção 9 e matriz | Sete características selecionadas e critérios propostos. A execução dos critérios depende de implementação ou protótipo quando aplicável |
 | Normas e processo | Seções 9, 10 e 13 | Referências históricas e atuais distinguidas, autoavaliação e ciclo de vida documentados. A aplicação resumida de qualidade em uso pode ser fortalecida com contexto da tarefa, indicadores e forma de avaliação |
 | Fontes editáveis e exportações legíveis | 14 arquivos PUML e 14 PNGs | Fontes e PNGs correspondentes. Sem erro de renderização aparente na inspeção visual. Os diagramas 02, 03, 06, 08, 11 e 14 exigem cuidado com a redução no dossiê ou no vídeo |
-| Dossiê organizado | Um DOCX e um PDF na revisão 1.6 | Versão vigente identificada. A organização não equivale a uma certificação de conformidade ABNT |
+| Dossiê organizado | Um DOCX e um PDF na revisão 1.8 | Versão vigente identificada. A organização não equivale a uma certificação de conformidade ABNT |
 | Histórico e organização do repositório | README, documentação e histórico Git | Uma versão vigente de cada artefato, com versões superadas recuperáveis no histórico Git |
-| Identificação e relatório de participação | Campos reservados no dossiê | Pendente de preenchimento pelo grupo, conforme combinado |
-| Vídeo com pelo menos dois alunos | Roteiro em apresentacao | Roteiro disponível; gravação e conferência pendentes. Seis a sete minutos são uma sugestão do roteiro, não exigência identificada no enunciado |
+| Identificação e relatório de participação | Capa, folha de rosto e seção 14 do dossiê 1.8 | Seis integrantes identificados, com funções e atuações informadas pelo grupo (atualizado na revisão 1.7). Na revisão 1.8, a seção 14 registra a gravação do vídeo em 01/12/2026 e os quatro integrantes que falam |
+| Vídeo com pelo menos dois alunos | apresentacao/roteiro_pitch.md (roteiro v1.8) e slides | Roteiro com quatro integrantes falando partes diferentes, alinhado aos slides e às figuras do dossiê 1.8. Vídeo gravado em 01/12/2026 com quatro integrantes falando. A duração estimada (cerca de 8 minutos) é escolha do grupo, não exigência do enunciado |
 
 ## Leitura dos PNGs
 
@@ -55,7 +55,7 @@ O DDL mantém o nome legado PsiWeb_SQL_v1_2.sql para preservar os caminhos usado
 5. Conferência de inventário e de destinos dos links Markdown locais pelo verificador de organização.
 6. Consulta das referências externas da bibliografia. As páginas da ISO bloquearam a abertura automatizada direta com HTTP 403, mas os respectivos títulos e identificadores foram confirmados no índice de busca do domínio oficial. UFSC e PlantUML abriram diretamente. Portanto, a existência da referência foi conferida, sem afirmar resposta HTTP 200 em todos os endereços.
 
-Não foram executados testes funcionais, de concorrência, acessibilidade ou integração de uma aplicação. O DDL revisado não foi executado no MySQL. As verificações estáticas não substituem essas etapas.
+Não foram executados testes funcionais, de concorrência, acessibilidade ou integração de uma aplicação. Em 01/12/2026, o DDL 1.8 foi executado em MySQL 8.0.33 e 9.7.4 (ver a seção de testes abaixo). As verificações estáticas não substituem essas etapas.
 
 ## Referências externas conferidas
 
@@ -83,4 +83,30 @@ Nesta revisão foi executada a compilação PlantUML em ambiente Java 21 e foi c
 
 
 ## Complemento da revisão 1.8
-Os diagramas 02, 03, 04, 11, 12 e 13 foram exportados novamente em alta resolução; a leitura no PDF deve ser conferida após a exportação final. A matriz tem 32 registros (15 RF, 7 RNF e 10 RN). O script PowerShell atualizado precisa ser reexecutado no Windows depois do commit. Conferir evidência de participação individual e gravação do vídeo.
+Os diagramas 02, 03, 04, 11, 12 e 13 foram exportados novamente em alta resolução; a leitura no PDF deve ser conferida após a exportação final. A matriz tem 32 registros (15 RF, 7 RNF e 10 RN). O script PowerShell atualizado foi executado com sucesso em 01/12/2026 (PowerShell 7.4). O vídeo-pitch foi gravado em 01/12/2026.
+
+## Correções de coerência da revisão 1.8 (01/12/2026)
+- Slides: as figuras dos slides 6 (casos de uso), 7 (classes) e 11 (pacotes e componentes) foram substituídas pelas exportações vigentes da revisão 1.8; antes mostravam as versões anteriores desses diagramas. As referências "dossiê 1.7" nos slides 15 e 17 e nas notas do apresentador passaram a "dossiê 1.8".
+- Roteiro: `apresentacao/roteiro_pitch.md` passou a conter o roteiro v1.8 (quatro integrantes), no lugar do roteiro genérico para dois apresentadores.
+- Dossiê: o Formulário de Identificação passou a indicar "Versão documental 1.8", em coerência com a folha de rosto.
+- Manifesto de arquivos atualizado com os novos tamanhos e hashes SHA-256.
+- Vídeo-pitch registrado como gravado em 01/12/2026, com Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão falando (seção 14 do dossiê, README e roteiro).
+
+## Testes executados em 01/12/2026
+| Teste | Ambiente | Resultado |
+| --- | --- | --- |
+| `verificar_consistencia.ps1` | PowerShell 7.4.6 | OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF, 10 RN e 14 fontes. Controle negativo (linha removida do dicionário) interrompeu com erro, como esperado |
+| `verificar_organizacao.ps1` | PowerShell 7.4.6 | OK: um DOCX, um PDF, 14 fontes, 14 PNGs e todos os links Markdown locais resolvidos |
+| DDL `PsiWeb_SQL_v1_2.sql` | MySQL 8.0.33 e 9.7.4, bases descartáveis | Executado sem erros |
+| `validar_estrutura_mysql.sql` | MySQL 8.0.33 e 9.7.4 | 15/15 tabelas, 57/57 colunas, 16/16 FKs, 2/2 CHECKs |
+| `teste_integridade_mysql.sql` (dados fictícios) | MySQL 8.0.33 e 9.7.4 | CHECK, FK, ENUM, UNIQUE e bloqueio de exclusão rejeitaram os casos inválidos; aquisição PENDENTE para PROCESSANDO afetou 1 linha |
+| Abertura de DOCX, PDF e PPTX | LibreOffice 24.2 e python-pptx | Os três arquivos abriram sem erro; PDF com 54 páginas |
+| Correspondência das figuras | SHA-256 | Os 14 PNGs são idênticos às figuras do DOCX; os slides 3, 6, 7, 8, 9, 10 e 11 usam os PNGs vigentes |
+
+Não executado nesta conferência: nova compilação PlantUML (a execução do Java foi bloqueada no ambiente usado). O JAR incluído foi conferido por SHA-256 e é idêntico ao arquivo oficial `plantuml-mit-light-1.2026.10.jar` publicado no GitHub do PlantUML. Para repetir a compilação, executar `validar_plantuml.bat` no Windows.
+
+## Revisão de formatação do dossiê (01/12/2026)
+- Seção 11: a tabela das regras de negócio (RN-001 a RN-010) foi refeita no padrão das demais tabelas (Arial, larguras de coluna coerentes, cabeçalho repetido, sem recuo de primeira linha) e passou a ser a subseção 11.1, incluída no sumário. A linha RF-013 da tabela resumida passou a indicar UC-04 e UC-08, como na matriz CSV.
+- Seção 7: as colunas Classe e Tabela foram alargadas para não partir nomes como VinculoProfissional e registro_auditoria.
+- Quinze parágrafos acrescentados em revisões anteriores, que estavam em Times New Roman com espaçamento diferente, passaram ao padrão Arial do documento.
+- Sumário conferido página a página contra o PDF gerado.

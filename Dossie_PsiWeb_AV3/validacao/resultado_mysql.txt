@@ -1,0 +1,22 @@
+EXECUCAO DO DDL 1.8 EM MYSQL (01/12/2026, bases descartaveis criadas apenas para o teste)
+
+Servidores: MySQL 8.0.33 e MySQL 9.7.4 (pacotes conda-forge, Linux x86_64).
+Arquivos: banco/PsiWeb_SQL_v1_2.sql, validacao/validar_estrutura_mysql.sql, validacao/teste_integridade_mysql.sql.
+
+1) DDL: executado sem erros nos dois servidores.
+2) validar_estrutura_mysql.sql (resultado identico nos dois servidores):
+   TABELAS 15/15 OK | COLUNAS 57/57 OK | CHAVES_ESTRANGEIRAS 16/16 OK | RESTRICOES_CHECK 2/2 OK
+   Status: agendamento ENUM(PENDENTE,CONFIRMADO,CANCELADO,REALIZADO,EXPIRADO); lembrete ENUM(PENDENTE,PROCESSANDO,ENVIADO,FALHOU,CANCELADO);
+   paciente ENUM(ATIVO,INATIVO); usuario ENUM(ATIVO,BLOQUEADO,INATIVO); atendimento VARCHAR(30).
+3) teste_integridade_mysql.sql (dados ficticios; resultado identico nos dois servidores):
+   T0 insercoes validas ................................ OK (1 agendamento)
+   T1 CHECK inicio < fim ............................... rejeitado (ERROR 3819) - esperado
+   T2 FK paciente inexistente .......................... rejeitado (ERROR 1452) - esperado
+   T3 valor fora do ENUM de lembrete ................... rejeitado (ERROR 1265) - esperado
+   T4 aquisicao PENDENTE -> PROCESSANDO ................ 1 linha adquirida - esperado
+   T5 segundo atendimento para o mesmo agendamento ..... rejeitado (ERROR 1062) - esperado
+   T6 e-mail duplicado ................................. rejeitado (ERROR 1062) - esperado
+   T7 exclusao de agendamento com dependentes .......... rejeitado (ERROR 1451) - esperado
+
+Limite: testes estruturais do banco. Nao comprovam regras entre registros (sobreposicao de horarios, autorizacao,
+transicoes de estado), que dependem da camada de aplicacao. A execucao em MariaDB nao foi repetida.

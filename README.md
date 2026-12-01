@@ -13,7 +13,7 @@ A inovação proposta é o **envio programado de lembretes de agendamentos**, co
 
 ## Artefatos principais
 
-Os links abaixo correspondem aos **nomes e caminhos existentes na branch `av3-revisao-modelagem`** da revisão 1.8.
+Os links abaixo correspondem aos **nomes e caminhos existentes no repositório** na revisão 1.8.
 
 | Material | Arquivo ou pasta |
 | --- | --- |
@@ -46,7 +46,18 @@ As revisões da modelagem contemplam a edição limitada do próprio perfil (RF-
 
 ## Equipe e responsabilidades
 
-Os **seis integrantes estão identificados na capa e na folha de rosto do dossiê 1.8**. A **seção 14 — Participação e responsabilidades da equipe** registra as funções e atuações informadas pelo grupo. A gravação do vídeo ainda estava indicada como pendente no documento de 30/11/2026; após a gravação, é necessário conferir e atualizar, se for o caso, o registro da participação efetiva.
+Os seis integrantes estão identificados na capa e na folha de rosto do dossiê 1.8. A **seção 14 (Participação e responsabilidades da equipe)** registra as funções e atuações de cada um.
+
+| Integrante | Função na equipe |
+| --- | --- |
+| Guilherme Sales Junqueira Xavier | Modelagem UML, revisão e vídeo-pitch |
+| Gustavo Gomes Ferraz | Documentação e requisitos |
+| Gilson de Araújo Prata Júnior | Modelagem UML, revisão e vídeo-pitch |
+| Pedro Gustavo Bispo dos Santos | Modelagem UML, revisão e vídeo-pitch |
+| Ivan Ramos de Oliveira Mourão | Modelagem UML, revisão e vídeo-pitch |
+| Rafael Mendes Sampaio Scherer | Documentação e requisitos |
+
+O vídeo-pitch foi gravado em 01/12/2026 com quatro integrantes falando partes diferentes do projeto (Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão), conforme o [roteiro v1.8](Dossie_PsiWeb_AV3/apresentacao/roteiro_pitch.md) e os [slides](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pptx).
 
 ## Estrutura do repositório
 
@@ -84,22 +95,25 @@ O `.bat` usa Java e o JAR incluído na pasta `validacao` e atualiza as imagens d
 .\verificar_organizacao.ps1
 ```
 
-O verificador de consistência da **revisão 1.7 foi executado com sucesso no Windows em 30/11/2026**, conforme a saída informada pelo grupo. A versão 1.8 foi ampliada para 10 regras de negócio e **ainda requer nova execução no Windows**. A execução do DDL revisado em MySQL também não foi comprovada neste pacote; a verificação anterior em MariaDB se referia a uma versão anterior do esquema. Caso faça novos testes de banco, utilize apenas **uma base descartável de testes**, seguindo as instruções de `validacao/README.md`.
+Em **01/12/2026**, os dois verificadores da revisão 1.8 foram executados com sucesso em PowerShell 7.4 ([resultado_consistencia.txt](Dossie_PsiWeb_AV3/validacao/resultado_consistencia.txt) e [resultado_organizacao.txt](Dossie_PsiWeb_AV3/validacao/resultado_organizacao.txt)). O DDL foi executado em bases descartáveis **MySQL 8.0.33 e 9.7.4**, com o validador estrutural e um teste de integridade com dados fictícios ([resultado_mysql.txt](Dossie_PsiWeb_AV3/validacao/resultado_mysql.txt)). Caso faça novos testes de banco, utilize apenas **uma base descartável de testes**, seguindo as instruções de `validacao/README.md`.
 
-## Pendências para a entrega
+## Estado da entrega
 
-- [x] Dossiê 1.8 em DOCX/PDF, com identificação dos seis integrantes e quadro de responsabilidades.
-- [x] Fontes UML, PNGs, SQL, matriz e documentos auxiliares presentes no repositório.
-- [x] Roteiro e slides para a apresentação presentes no repositório.
-- [ ] Gravar e entregar o **vídeo-pitch com pelo menos dois integrantes falando**.
-- [ ] Conferir se as atividades reais e a participação no vídeo estão corretamente registradas no dossiê; atualizar o DOCX e reexportar o PDF se necessário.
-- [ ] Executar novamente as verificações no ambiente do grupo e registrar os resultados efetivamente obtidos.
-- [ ] Revisar a legibilidade dos diagramas e validar a documentação final com o grupo/líder.
-- [ ] Conferir os commits, os arquivos enviados e, após aprovação, integrar a branch de revisão à `main` por Pull Request.
+- [x] Dossiê 1.8 em DOCX e PDF, com identificação dos seis integrantes e quadro de responsabilidades (seção 14).
+- [x] 14 fontes PlantUML editáveis e 14 exportações PNG, idênticas às figuras do dossiê.
+- [x] Slides alinhados às figuras da revisão 1.8 e roteiro v1.8 do vídeo-pitch.
+- [x] DDL, dicionário de dados, matriz de rastreabilidade, contratos e documentos de revisão.
+- [x] Vídeo-pitch gravado em 01/12/2026, com quatro integrantes falando.
 
-As pendências indicam o estado da revisão 1.8 na preparação do pacote (01/12/2026). As versões anteriores ficam preservadas no histórico do Git.
+**Ressalvas declaradas** (limites da verificação, não itens em aberto da entrega):
+
+- Os verificadores PowerShell da revisão 1.8 passaram em PowerShell 7.4 em 01/12/2026; a execução no Windows PowerShell 5.1 foi feita apenas na revisão 1.7 (30/11/2026).
+- O DDL 1.8 passou em MySQL 8.0.33 e 9.7.4 (estrutura e integridade); a compilação PlantUML da revisão 1.8 consta do relatório de elaboração e não foi repetida nesta conferência.
+- As verificações são estáticas e não substituem testes funcionais de uma aplicação.
+
+As versões anteriores ficam preservadas no histórico do Git.
 
 
 ## Revisão documental 1.8
 
-A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. A verificação estática local deverá ser repetida com o validador atualizado. A participação efetiva no vídeo permanece pendente até a gravação.
+A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. Nesta revisão, os slides 6, 7 e 11 passaram a exibir as figuras vigentes dos diagramas de casos de uso, classes, pacotes e componentes, e o roteiro do vídeo foi substituído pela versão 1.8.

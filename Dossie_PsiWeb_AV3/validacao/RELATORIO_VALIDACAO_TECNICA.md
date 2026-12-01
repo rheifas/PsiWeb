@@ -36,7 +36,7 @@ Não foram executados testes de autenticação real, concorrência, transações
 
 ## Conclusão para a apresentação
 
-As verificações executadas permitem apresentar a revisão como um conjunto de artefatos de análise e projeto conferidos. A equipe deverá preencher sua identificação e suas contribuições, validar as decisões com o líder e gravar o vídeo com pelo menos dois participantes. O roteiro em apresentacao/roteiro_pitch.md acompanha esta revisão.
+As verificações executadas permitem apresentar a revisão como um conjunto de artefatos de análise e projeto conferidos. A identificação e as contribuições da equipe constam do dossiê a partir da revisão 1.7. Cabe ao grupo validar as decisões com o líder e gravar o vídeo com pelo menos dois participantes. O roteiro v1.8 em apresentacao/roteiro_pitch.md acompanha esta revisão.
 
 ## Complemento executado na revisão 1.6 (29/11/2026)
 
@@ -54,6 +54,6 @@ As verificações executadas permitem apresentar a revisão como um conjunto de 
 - **Fontes UML:** 14/14 arquivos aprovados em verificação de sintaxe por PlantUML 1.2026.10 em OpenJDK 21 (ambiente de elaboração); fontes 02, 03, 04, 11, 12, 13 foram regeneradas como PNG.
 - **Matriz:** 32 entradas com IDs únicos (15 RF, 7 RNF, 10 RN), com qualidade específica por requisito e tabelas do DDL referenciadas; esta é uma checagem independente de estrutura, não teste de aplicação.
 - **Diagramas:** operações de ativação/perfil em Usuario e Perfil, serviços funcionais individualizados, pacotes com elementos próprios, implantação com ambientes conceituais.
-- **Evidência Windows:** o verificador anterior passou em 30/11/2026, após correção de codificação UTF-8; o script **1.8 ampliado ainda deve ser executado** pela equipe no PowerShell.
-- **MySQL:** nenhum teste de execução do DDL 1.8 foi realizado nesta elaboração.
-- **Equipe e vídeo:** a participação da equipe permanece conforme declarado no dossiê 1.7; confirmar atividades individualmente e registrar os participantes reais do vídeo após a gravação.
+- **Evidência PowerShell:** o verificador anterior passou no Windows em 30/11/2026, após correção de codificação UTF-8. Em 01/12/2026, o script 1.8 ampliado e o verificador de organização passaram em PowerShell 7.4.6.
+- **MySQL:** em 01/12/2026, o DDL 1.8 foi executado em bases descartáveis MySQL 8.0.33 e 9.7.4; validador estrutural OK (15 tabelas, 57 colunas, 16 FKs, 2 CHECKs) e teste de integridade com dados fictícios com o comportamento esperado (`resultado_mysql.txt`).
+- **Equipe e vídeo:** a participação da equipe está registrada na seção 14 do dossiê 1.8. O vídeo-pitch foi gravado em 01/12/2026 com Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão falando.
