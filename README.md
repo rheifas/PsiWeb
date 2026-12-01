@@ -20,6 +20,7 @@ Os links abaixo correspondem aos **nomes e caminhos existentes no repositório**
 | **Dossiê técnico 1.8 — Word** | [DossiePsiWebAV3_v1_8.docx](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_8.docx) |
 | **Dossiê técnico 1.8 — PDF** | [DossiePsiWebAV3_v1_8.pdf](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_8.pdf) |
 | Slides para o pitch | [SlidesPitchPsiWebAV3.pptx](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pptx) |
+| Vídeo-pitch gravado | [Vídeo do PsiWeb (MP4)](Dossie_PsiWeb_AV3/apresentacao/WhatsApp%20Video%202026-12-01%20at%2020.09.15.mp4) |
 | Roteiro do vídeo | [roteiro_pitch.md](Dossie_PsiWeb_AV3/apresentacao/roteiro_pitch.md) |
 | **14 diagramas UML editáveis** | [Arquivos PlantUML](Dossie_PsiWeb_AV3/diagramas/Arquivos%20PlantUML/) |
 | **14 exportações PNG** | [Exportacoes](Dossie_PsiWeb_AV3/diagramas/Exportacoes/) |
@@ -68,7 +69,8 @@ Dossie_PsiWeb_AV3/
 ├── DossiePsiWebAV3_v1_8.pdf
 ├── SlidesPitchPsiWebAV3.pptx
 ├── apresentacao/
-│   └── roteiro_pitch.md
+│   ├── roteiro_pitch.md
+│   └── WhatsApp Video 2026-12-01 at 20.09.15.mp4
 ├── banco/
 │   └── PsiWeb_SQL_v1_2.sql
 ├── diagramas/
@@ -96,22 +98,6 @@ O `.bat` usa Java e o JAR incluído na pasta `validacao` e atualiza as imagens d
 ```
 
 Em **01/12/2026**, os dois verificadores da revisão 1.8 foram executados com sucesso em PowerShell 7.4 ([resultado_consistencia.txt](Dossie_PsiWeb_AV3/validacao/resultado_consistencia.txt) e [resultado_organizacao.txt](Dossie_PsiWeb_AV3/validacao/resultado_organizacao.txt)). O DDL foi executado em bases descartáveis **MySQL 8.0.33 e 9.7.4**, com o validador estrutural e um teste de integridade com dados fictícios ([resultado_mysql.txt](Dossie_PsiWeb_AV3/validacao/resultado_mysql.txt)). Caso faça novos testes de banco, utilize apenas **uma base descartável de testes**, seguindo as instruções de `validacao/README.md`.
-
-## Estado da entrega
-
-- [x] Dossiê 1.8 em DOCX e PDF, com identificação dos seis integrantes e quadro de responsabilidades (seção 14).
-- [x] 14 fontes PlantUML editáveis e 14 exportações PNG, idênticas às figuras do dossiê.
-- [x] Slides alinhados às figuras da revisão 1.8 e roteiro v1.8 do vídeo-pitch.
-- [x] DDL, dicionário de dados, matriz de rastreabilidade, contratos e documentos de revisão.
-- [x] Vídeo-pitch gravado em 01/12/2026, com quatro integrantes falando.
-
-**Ressalvas declaradas** (limites da verificação, não itens em aberto da entrega):
-
-- Os verificadores PowerShell da revisão 1.8 passaram em PowerShell 7.4 em 01/12/2026; a execução no Windows PowerShell 5.1 foi feita apenas na revisão 1.7 (30/11/2026).
-- O DDL 1.8 passou em MySQL 8.0.33 e 9.7.4 (estrutura e integridade); a compilação PlantUML da revisão 1.8 consta do relatório de elaboração e não foi repetida nesta conferência.
-- As verificações são estáticas e não substituem testes funcionais de uma aplicação.
-
-As versões anteriores ficam preservadas no histórico do Git.
 
 
 ## Revisão documental 1.8
