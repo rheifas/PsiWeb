@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 function Require($condition,$message){if(-not $condition){throw $message}}
 $sql=Get-Content -LiteralPath (Join-Path $root 'banco\PsiWeb_SQL_v1_2.sql') -Raw
