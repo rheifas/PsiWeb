@@ -21,3 +21,12 @@ Os nomes, as matrículas, as contribuições da equipe, a validação do líder 
 - `Intervalo` está declarado como objeto de valor sem tabela própria; não altera as 15 tabelas do DDL.
 - `12_componentes.puml` nomeia `ServicoAutenticacao`, `ServicoAutorizacao`, suas interfaces e portas de persistência/notificação. Interfaces **requeridas** e **fornecidas** são explicitadas; só os adaptadores se ligam ao MySQL e ao provedor de e-mail.
 - Figuras 3 e 12, descrições do dossiê, CA-RNF-006 e documentos auxiliares devem permanecer sincronizados com os arquivos de origem.
+
+
+## Revisão cruzada complementar — 1.8
+
+- UC-02 e UC-03 receberam os mesmos títulos no diagrama e no texto do dossiê; UC-08 é acionado pelo disparador, depois de UC-04 programar o lembrete em situação PENDENTE após confirmação.
+- RF-002 e RF-003 agora correspondem às operações de Usuario/Perfil, cuja orquestração administrativa foi atribuída a ServicoGestaoAcesso.
+- As RN-001 a RN-010 têm linhas próprias na matriz, com ligação a UC, classes, persistência e teste conceitual; qualidade dos RF foi individualizada.
+- Pacotes apresentam componentes ou classes internas; implantação representa ambientes de execução conceituais e rotina temporal interna.
+- As 14 fontes foram conferidas sintaticamente na elaboração 1.8. A reexecução do validador PowerShell no Windows e a validação do grupo permanecem necessárias.

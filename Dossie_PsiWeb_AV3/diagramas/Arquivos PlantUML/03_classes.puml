@@ -1,4 +1,5 @@
 @startuml
+scale 1.8
 skinparam classAttributeIconSize 0
 hide circle
 
@@ -10,12 +11,17 @@ class Usuario {
   -criadoEm: DateTime
   +autenticar(senha: String): Boolean
   +bloquear(): void
+  +ativar(): void
+  +atribuirPerfil(perfil: Perfil): void
+  +revogarPerfil(perfil: Perfil): void
 }
 
 class Perfil {
   -id: Long
   -nome: String
   +autoriza(codigo: String): Boolean
+  +concederPermissao(permissao: Permissao): void
+  +revogarPermissao(permissao: Permissao): void
 }
 
 class Permissao {
@@ -28,7 +34,7 @@ class Psicologo {
   -nome: String
   -crp: String
   -ativo: Boolean
-  +definirDisponibilidade(): void
+  +definirDisponibilidade(intervalo: Intervalo): void
   +atualizarPerfilProprio(nome: String, areas: Set<AreaAtuacao>): void
 }
 
@@ -84,6 +90,7 @@ class Agendamento {
   +cancelar(): void
   +marcarRealizado(): void
   +expirar(agora: DateTime): void
+  +obterIntervalo(): Intervalo
 }
 
 class Atendimento {
@@ -140,6 +147,16 @@ class RegistroAuditoria {
   +registrar(): void
 }
 
+note left of Usuario
+  RF-002: ativar/bloquear são mudanças auditadas.
+  RF-003: atribuição de perfil é coordenada
+  por ServicoGestaoAcesso após autorização.
+  Concessões individuais pertencem a Perfil.
+end note
+note left of Agendamento
+  RF-008: obterIntervalo usa inicio/fim
+  persistidos no agendamento; nao cria tabela.
+end note
 Usuario "0..1" -- "0..1" Psicologo : conta profissional
 Usuario "0..1" -- "0..1" Paciente : acesso opcional
 Usuario "*" -- "*" Perfil : atribuição
@@ -153,6 +170,7 @@ Paciente "1" -- "0..*" Agendamento
 Agendamento "1" *-- "0..1" Atendimento
 Agendamento "1" *-- "0..*" Lembrete
 Disponibilidade ..> Intervalo : utiliza como parâmetro
+Agendamento ..> Intervalo : retorna objeto de valor
 Usuario "0..1" -- "0..*" RegistroAuditoria
 @enduml
 

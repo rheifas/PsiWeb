@@ -10,3 +10,6 @@ O arquivo validar_estrutura_mysql.sql contém consultas destinadas a uma base de
 
 A conferência dos requisitos do professor está em ../documentacao/conferencia_entrega.md. O resultado técnico anterior permanece em RELATORIO_VALIDACAO_TECNICA.md.
 Na revisão 1.6, o verificador inclui a assinatura `expirar(agora: DateTime)` e a checagem de `Intervalo`. A execução deste verificador em PowerShell deve ser confirmada no ambiente Windows da equipe; a compilação PlantUML será registrada separadamente. Não confundir execução de SQL em MariaDB da versão anterior com execução do esquema vigente.
+
+
+**Revisão 1.8:** a matriz contém 15 RF, 7 RNF e 10 RN; o validador PowerShell foi estendido e salvo em UTF-8 com BOM para Windows PowerShell 5.1. A equipe deve reexecutar ambos os scripts no Windows após o upload e guardar a nova saída.

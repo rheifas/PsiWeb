@@ -1,21 +1,32 @@
 @startuml
-node "Dispositivo do usuário" as Client {
-  artifact "Navegador Web"
+scale 1.8
+skinparam defaultFontSize 18
+skinparam shadowing false
+left to right direction
+node "Dispositivo do usuario" as Client {
+  node "Ambiente: navegador web" <<executionEnvironment>> as Navegador {
+    artifact "Cliente PsiWeb (HTML/CSS/JS)"
+  }
 }
-
-node "Servidor de aplicação" as Server {
-  artifact "PsiWeb API"
-  artifact "Aplicação web"
+node "Servidor de aplicacao" as Server {
+  node "Ambiente: runtime de API REST (proposto)" <<executionEnvironment>> as Runtime {
+    artifact "PsiWeb API"
+    artifact "Aplicacao web"
+    artifact "Rotina agendada de expiracao e lembretes"
+  }
 }
-
 node "Servidor de dados" as Data {
-  database "MySQL"
+  node "Ambiente: SGBD MySQL" <<executionEnvironment>> as MySQLRuntime {
+    database "MySQL"
+  }
 }
-
-cloud "Serviço externo de e-mail" as Mail
-
+cloud "Provedor externo de e-mail" as Mail
 Client -- Server : HTTPS/TLS
-Server -- Data : conexão autenticada/TLS
+Server -- Data : conexao autenticada/TLS
 Server -- Mail : HTTPS/TLS
+note bottom of Runtime
+  Modelo de implantacao conceitual.
+  O disparador e rotina interna, nao ator externo.
+  Stack e hospedagem definitivas a validar.
+end note
 @enduml
-

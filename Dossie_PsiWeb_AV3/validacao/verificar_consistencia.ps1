@@ -21,7 +21,8 @@ foreach($table in $ddl.Keys){$match=[regex]::Match($der,'(?ms)^entity '+$table+'
 $matrix=Import-Csv -LiteralPath (Join-Path $root 'documentacao\matriz_rastreabilidade.csv') -Delimiter ';'
 Require (@($matrix|Where-Object Requisito -match '^RF-').Count -eq 15) 'Matriz sem os 15 requisitos funcionais'
 Require (@($matrix|Where-Object Requisito -match '^RNF-').Count -eq 7) 'Matriz sem os 7 requisitos nao funcionais'
-Require (@($matrix.Requisito|Select-Object -Unique).Count -eq 22) 'IDs duplicados na matriz'
+Require (@($matrix|Where-Object Requisito -match '^RN-').Count -eq 10) 'Matriz sem as 10 regras de negocio'
+Require (@($matrix.Requisito|Select-Object -Unique).Count -eq 32) 'IDs duplicados ou matriz incompleta'
 foreach($r in $matrix){foreach($key in @('Caso de uso','Classe','Persistência','Interação/Diagrama','Qualidade','Teste conceitual')){Require (-not [string]::IsNullOrWhiteSpace($r.$key)) ('Rastreabilidade incompleta: '+$r.Requisito+' '+$key)};foreach($t in ($r.'Persistência' -split ',\s*')){if($t -ne 'Não aplicável diretamente'){Require $ddl.ContainsKey($t) ('Tabela inexistente na matriz: '+$t)}}}
 $classes=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\03_classes.puml') -Raw
 $lembrete=[regex]::Match($classes,'(?ms)enum StatusLembrete \{(.*?)\}').Groups[1].Value
@@ -35,13 +36,22 @@ Require ($classes -match '\+contem\(intervalo:\s*Intervalo\)\s*:\s*Boolean') 'Ti
 Require ($classes -match 'class Intervalo <<value object>>') 'Objeto de valor Intervalo nao declarado'
 Require ($classes -match '-inicio:\s*DateTime[\s\S]*?-fim:\s*DateTime') 'Atributos temporais do objeto Intervalo ausentes'
 Require ($classes -match '\+expirar\(agora:\s*DateTime\)\s*:\s*void') 'Tipo de agora ausente em expirar'
+Require ($classes -match '\+ativar\(\)\s*:\s*void') 'RF-002: Usuario.ativar ausente'
+Require ($classes -match '\+atribuirPerfil\(perfil:\s*Perfil\)') 'RF-003: Usuario.atribuirPerfil ausente'
+Require ($classes -match '\+revogarPerfil\(perfil:\s*Perfil\)') 'RF-003: Usuario.revogarPerfil ausente'
+Require ($classes -match '\+concederPermissao\(permissao:\s*Permissao\)') 'RF-003: Perfil.concederPermissao ausente'
+Require ($classes -match '\+obterIntervalo\(\)\s*:\s*Intervalo') 'Agendamento sem contrato Intervalo'
 $components=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\12_componentes.puml') -Raw
 foreach($name in @('ServicoAutenticacao','ServicoAutorizacao','IAutenticacao','IAutorizacao','GatewayNotificacao','Adaptadores SQL','Adaptador de e-mail')){Require ($components.Contains($name)) ('Contrato ou componente ausente: '+$name)}
 Require ($components -match 'SQL --> DB') 'Adaptador SQL sem acesso explicito ao banco'
 Require ($components -match 'EMAIL --> MAIL') 'Adaptador de e-mail sem provedor'
+foreach($n in @('ServicoGestaoAcesso','ServicoCadastro','ServicoAgenda','ServicoAtendimento','ServicoNotificacoes')){Require ($components.Contains($n)) ('Servico individual ausente: '+$n)}
+$deploy=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\13_implantacao.puml') -Raw
+Require ($deploy -match 'executionEnvironment') 'Faltam ambientes de execucao na implantacao'
+Require ($packages -match 'class Usuario' -and $packages -match 'class AdaptadorSQL') 'Pacotes de dominio ou infraestrutura sem elementos'
 $states=Get-Content -LiteralPath (Join-Path $root 'diagramas\Arquivos PlantUML\10_estados.puml') -Raw
 Require ($states -match 'PENDENTE --> EXPIRADO.*agora >= inicio') 'Guarda de expiracao ausente'
 Require ($states -notmatch 'CONFIRMADO --> EXPIRADO') 'Expiracao incorreta de confirmado'
-Write-Output 'OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF e 14 fontes UML'
+Write-Output 'OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF, 10 RN e 14 fontes UML'
 Write-Output 'OK: campos e tipos do dicionario, presenca no DER, contratos tipados, Intervalo, componentes, rastreabilidade e estados verificados'
 Write-Output 'Limite: verificacao estatica, sem execucao de banco ou aplicacao'

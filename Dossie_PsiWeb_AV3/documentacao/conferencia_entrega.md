@@ -80,3 +80,7 @@ A organização mantém uma única versão vigente de cada material. Os commits 
 A revisão 1.6 corrige `03_classes.puml` e `12_componentes.puml`, regenera `03_classes.png` e `12_componentes.png`, substitui as figuras correspondentes no Word e atualiza as descrições e o critério CA-RNF-006. `Intervalo` é um objeto de valor, não uma nova entidade persistente. O agrupamento `Repositorios` na Figura 12 é visual; os oito contratos efetivos estão individualizados no diagrama de pacotes.
 
 Nesta revisão foi executada a compilação PlantUML em ambiente Java 21 e foi conferida a presença dos 14 PNGs e das suas fontes. O script `verificar_consistencia.ps1` foi ajustado, mas **deve ser novamente executado em PowerShell no Windows** para confirmar os testes específicos do ambiente de entrega. Não houve execução do DDL MySQL nem de uma aplicação. As fotografias de teste do MariaDB referem-se à estrutura anterior ao acréscimo de `PROCESSANDO`.
+
+
+## Complemento da revisão 1.8
+Os diagramas 02, 03, 04, 11, 12 e 13 foram exportados novamente em alta resolução; a leitura no PDF deve ser conferida após a exportação final. A matriz tem 32 registros (15 RF, 7 RNF e 10 RN). O script PowerShell atualizado precisa ser reexecutado no Windows depois do commit. Conferir evidência de participação individual e gravação do vídeo.

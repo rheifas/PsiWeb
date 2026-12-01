@@ -1,11 +1,21 @@
 @startuml
+scale 1.8
 title PsiWeb organização dos pacotes e contratos
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 package "apresentacao" as UI {
+  class InterfaceWeb
+  class ControladorREST
 }
 package aplicacao as APP {
+  class ServicoAutenticacao
+  class ServicoAutorizacao
+  class ServicoGestaoAcesso
+  class ServicoCadastro
+  class ServicoAgenda
+  class ServicoAtendimento
+  class ServicoNotificacoes
   interface RepositorioUsuario
   interface RepositorioPsicologo
   interface RepositorioPaciente
@@ -17,10 +27,17 @@ package aplicacao as APP {
   interface GatewayNotificacao
 }
 package "dominio" as DOM {
+  class Usuario
+  class Perfil
+  class Agendamento
+  class Lembrete
+  class Intervalo <<value object>>
 }
 package "infraestrutura.persistencia" as DB {
+  class AdaptadorSQL
 }
 package "infraestrutura.notificacoes" as NOT {
+  class AdaptadorEmail
 }
 UI ..> APP : solicita casos de uso
 APP ..> DOM : usa entidades e regras

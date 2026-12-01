@@ -1,6 +1,6 @@
 # PsiWeb — AV3 de Análise Orientada a Objetos
 
-**Dossiê técnico vigente: versão 1.7 (30/11/2026)**  
+**Dossiê técnico vigente: versão 1.8 (01/12/2026)**  
 **Instituição:** Centro Universitário Jorge Amado (UNIJORGE)  
 **Unidade curricular:** Análise Orientada a Objetos  
 **Professor:** Celso Barreto da Silva
@@ -13,12 +13,12 @@ A inovação proposta é o **envio programado de lembretes de agendamentos**, co
 
 ## Artefatos principais
 
-Os links abaixo correspondem aos **nomes e caminhos existentes na branch `av3-revisao-modelagem`** do pacote de 30/11/2026.
+Os links abaixo correspondem aos **nomes e caminhos existentes na branch `av3-revisao-modelagem`** da revisão 1.8.
 
 | Material | Arquivo ou pasta |
 | --- | --- |
-| **Dossiê técnico 1.7 — Word** | [DossiePsiWebAV3_v1_7.docx](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_7.docx) |
-| **Dossiê técnico 1.7 — PDF** | [DossiePsiWebAV3_v1_7.pdf](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_7.pdf) |
+| **Dossiê técnico 1.8 — Word** | [DossiePsiWebAV3_v1_8.docx](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_8.docx) |
+| **Dossiê técnico 1.8 — PDF** | [DossiePsiWebAV3_v1_8.pdf](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_8.pdf) |
 | Slides para o pitch | [SlidesPitchPsiWebAV3.pptx](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pptx) |
 | Roteiro do vídeo | [roteiro_pitch.md](Dossie_PsiWeb_AV3/apresentacao/roteiro_pitch.md) |
 | **14 diagramas UML editáveis** | [Arquivos PlantUML](Dossie_PsiWeb_AV3/diagramas/Arquivos%20PlantUML/) |
@@ -32,7 +32,7 @@ Os links abaixo correspondem aos **nomes e caminhos existentes na branch `av3-re
 | Conferência da entrega | [conferencia_entrega.md](Dossie_PsiWeb_AV3/documentacao/conferencia_entrega.md) |
 | Orientações dos scripts | [README de validação](Dossie_PsiWeb_AV3/validacao/README.md) |
 
-**Nota sobre versões:** `PsiWeb_SQL_v1_2.sql` é o nome histórico mantido para o script SQL vigente. Os relatórios de validação descrevem verificações da revisão **1.6**; o dossiê documental, com identificação e responsabilidades da equipe, está na **1.7**. Esses números de versão se referem a artefatos diferentes.
+**Nota sobre versões:** `PsiWeb_SQL_v1_2.sql` é o nome histórico mantido para o script SQL vigente. Os relatórios de validação incluem o histórico 1.6/1.7 e a conferência PlantUML 1.8; o dossiê documental, com identificação e responsabilidades da equipe, está na **1.8**. Esses números de versão se referem a artefatos diferentes.
 
 ## Conteúdo modelado
 
@@ -46,15 +46,15 @@ As revisões da modelagem contemplam a edição limitada do próprio perfil (RF-
 
 ## Equipe e responsabilidades
 
-Os **seis integrantes estão identificados na capa e na folha de rosto do dossiê 1.7**. A **seção 14 — Participação e responsabilidades da equipe** registra as funções e atuações informadas pelo grupo. A gravação do vídeo ainda estava indicada como pendente no documento de 30/11/2026; após a gravação, é necessário conferir e atualizar, se for o caso, o registro da participação efetiva.
+Os **seis integrantes estão identificados na capa e na folha de rosto do dossiê 1.8**. A **seção 14 — Participação e responsabilidades da equipe** registra as funções e atuações informadas pelo grupo. A gravação do vídeo ainda estava indicada como pendente no documento de 30/11/2026; após a gravação, é necessário conferir e atualizar, se for o caso, o registro da participação efetiva.
 
 ## Estrutura do repositório
 
 ```text
 README.md
 Dossie_PsiWeb_AV3/
-├── DossiePsiWebAV3_v1_7.docx
-├── DossiePsiWebAV3_v1_7.pdf
+├── DossiePsiWebAV3_v1_8.docx
+├── DossiePsiWebAV3_v1_8.pdf
 ├── SlidesPitchPsiWebAV3.pptx
 ├── apresentacao/
 │   └── roteiro_pitch.md
@@ -84,11 +84,11 @@ O `.bat` usa Java e o JAR incluído na pasta `validacao` e atualiza as imagens d
 .\verificar_organizacao.ps1
 ```
 
-O verificador de consistência foi **atualizado na revisão 1.6**, mas o arquivo de resultado do pacote ainda informa que **não foi reexecutado no Windows após essa atualização**. A execução do DDL revisado em MySQL também não foi comprovada neste pacote; a verificação anterior em MariaDB se referia a uma versão anterior do esquema. Caso faça novos testes de banco, utilize apenas **uma base descartável de testes**, seguindo as instruções de `validacao/README.md`.
+O verificador de consistência da **revisão 1.7 foi executado com sucesso no Windows em 30/11/2026**, conforme a saída informada pelo grupo. A versão 1.8 foi ampliada para 10 regras de negócio e **ainda requer nova execução no Windows**. A execução do DDL revisado em MySQL também não foi comprovada neste pacote; a verificação anterior em MariaDB se referia a uma versão anterior do esquema. Caso faça novos testes de banco, utilize apenas **uma base descartável de testes**, seguindo as instruções de `validacao/README.md`.
 
 ## Pendências para a entrega
 
-- [x] Dossiê 1.7 em DOCX/PDF, com identificação dos seis integrantes e quadro de responsabilidades.
+- [x] Dossiê 1.8 em DOCX/PDF, com identificação dos seis integrantes e quadro de responsabilidades.
 - [x] Fontes UML, PNGs, SQL, matriz e documentos auxiliares presentes no repositório.
 - [x] Roteiro e slides para a apresentação presentes no repositório.
 - [ ] Gravar e entregar o **vídeo-pitch com pelo menos dois integrantes falando**.
@@ -97,4 +97,9 @@ O verificador de consistência foi **atualizado na revisão 1.6**, mas o arquivo
 - [ ] Revisar a legibilidade dos diagramas e validar a documentação final com o grupo/líder.
 - [ ] Conferir os commits, os arquivos enviados e, após aprovação, integrar a branch de revisão à `main` por Pull Request.
 
-As pendências representam o estado documentado no pacote da branch recebido em **30/11/2026**; podem ter mudado depois dessa exportação. As versões anteriores ficam preservadas no histórico do Git.
+As pendências indicam o estado da revisão 1.8 na preparação do pacote (01/12/2026). As versões anteriores ficam preservadas no histórico do Git.
+
+
+## Revisão documental 1.8
+
+A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. A verificação estática local deverá ser repetida com o validador atualizado. A participação efetiva no vídeo permanece pendente até a gravação.

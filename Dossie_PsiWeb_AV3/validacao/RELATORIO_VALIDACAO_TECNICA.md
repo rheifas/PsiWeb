@@ -47,3 +47,13 @@ As verificações executadas permitem apresentar a revisão como um conjunto de 
 - **Word / PDF**: as figuras 3 e 12 e suas explicações foram substituídas. O critério CA-RNF-006, a revisão de arquitetura, o sumário e a paginação foram conferidos após renderização em 49 páginas.
 - **Verificador de consistência**: a expressão de busca da operação `expirar(agora: DateTime)` e as verificações de outras assinaturas, Intervalo e componentes foram atualizadas no PowerShell. **O PowerShell não foi executado nesta sessão**, portanto sua execução permanece pendente no Windows do grupo.
 - **Banco**: o DDL vigente não foi modificado nesta revisão. O teste de 4/4 verificações estruturais anterior ocorreu no MariaDB para versão anterior do esquema; não é apresentado como teste da versão revisada.
+
+
+## Complemento da revisão 1.8 (01/12/2026)
+
+- **Fontes UML:** 14/14 arquivos aprovados em verificação de sintaxe por PlantUML 1.2026.10 em OpenJDK 21 (ambiente de elaboração); fontes 02, 03, 04, 11, 12, 13 foram regeneradas como PNG.
+- **Matriz:** 32 entradas com IDs únicos (15 RF, 7 RNF, 10 RN), com qualidade específica por requisito e tabelas do DDL referenciadas; esta é uma checagem independente de estrutura, não teste de aplicação.
+- **Diagramas:** operações de ativação/perfil em Usuario e Perfil, serviços funcionais individualizados, pacotes com elementos próprios, implantação com ambientes conceituais.
+- **Evidência Windows:** o verificador anterior passou em 30/11/2026, após correção de codificação UTF-8; o script **1.8 ampliado ainda deve ser executado** pela equipe no PowerShell.
+- **MySQL:** nenhum teste de execução do DDL 1.8 foi realizado nesta elaboração.
+- **Equipe e vídeo:** a participação da equipe permanece conforme declarado no dossiê 1.7; confirmar atividades individualmente e registrar os participantes reais do vídeo após a gravação.

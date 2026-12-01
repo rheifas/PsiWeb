@@ -33,3 +33,12 @@ O script DDL descreve a criação de uma base nova de testes. Não é uma migra�
 As cinco operações de domínio listadas em `contratos_aplicacao.md` agora possuem parâmetros tipados. A coleção `Set<AreaAtuacao>` evita representação duplicada das áreas informadas, sem substituir as regras de autorização. `Intervalo` é um valor temporal imutável, com `[inicio, fim)` e `inicio < fim`, sem tabela própria. A visão de componentes passa a identificar interfaces fornecidas e requeridas, `ServicoAutenticacao` e `ServicoAutorizacao` como serviços separados e adaptadores SQL/e-mail como únicos acessos diretos às tecnologias externas.
 
 As novas imagens de classes e componentes foram regeneradas a partir das fontes editáveis. O diagrama de componentes exibe os oito repositórios como um **agrupamento visual**; os contratos reais continuam nomeados individualmente no diagrama de pacotes. A correção não altera o script SQL nem comprova que o novo desenho tenha sido implementado.
+
+
+## Revisão 1.8 (01/12/2026)
+- UC-02/03/08 uniformizados com dossiê; UC-04 programa lembrete após confirmação, UC-08 apenas processa.
+- Usuario, Perfil e ServicoGestaoAcesso explicitam ações administrativas e autorização.
+- Pacotes com elementos próprios, componentes de serviços funcionais separados e implantação com ambientes de execução conceituais.
+- Dez RN incluídas como linhas de rastreabilidade; qualidade dos RF individualizada.
+- 04_objetos e 13_implantacao regenerados em maior resolução.
+- Evidências prévias não significam execução nova de banco; confirmação das atividades da equipe permanece necessária.
