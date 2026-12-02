@@ -1,5 +1,5 @@
 # Revisão cruzada dos artefatos
-A revisão confronta o dossiê 1.6, as fontes UML, o DDL, o dicionário, a matriz e o roteiro. As decisões são submetidas à validação do líder.
+A revisão confronta o dossiê 1.6, as fontes UML, o DDL, o dicionário e a matriz. As decisões são submetidas à validação do líder.
 
 | Ponto | Correspondência |
 | --- | --- |
@@ -8,7 +8,7 @@ A revisão confronta o dossiê 1.6, as fontes UML, o DDL, o dicionário, a matri
 | Prazo | RF-009, RN-009, Agendamento.expirar, máquina de estados e disparador temporal |
 | Lembrete | RF-013, RN-008, RN-010, StatusLembrete, componentes, DDL, DER e dicionário |
 | Contratos | Nomes dos serviços e repositórios uniformes entre sequências, comunicação, pacotes e catálogo |
-| Documentação | Matriz com 15 RF e 7 RNF, roteiro v1.8 com quatro apresentadores e README com caminhos vigentes (atualizado na revisão 1.8; originalmente 15 RF e 7 RNF, hoje com 10 RN incorporadas à matriz) |
+| Documentação | Matriz com 15 RF e 7 RNF, README com caminhos vigentes (atualizado na revisão 1.8; originalmente 15 RF e 7 RNF, hoje com 10 RN incorporadas à matriz) |
 
 A compilação confirma que a sintaxe das fontes é aceita pelo PlantUML. A comparação estrutural confirma as correspondências verificadas entre DDL, DER, dicionário e matriz. Essas verificações não substituem testes funcionais, transacionais, de concorrência, de acessibilidade ou de integração de uma aplicação.
 

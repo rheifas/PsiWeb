@@ -11,7 +11,8 @@ Os caminhos abaixo são relativos a `Dossie_PsiWeb_AV3/documentacao/`:
 | Dossiê Word 1.8 | [DossiePsiWebAV3_v1_8.docx](../DossiePsiWebAV3_v1_8.docx) |
 | Dossiê PDF 1.8 | [DossiePsiWebAV3_v1_8.pdf](../DossiePsiWebAV3_v1_8.pdf) |
 | Slides do pitch | [SlidesPitchPsiWebAV3.pptx](../SlidesPitchPsiWebAV3.pptx) |
-| Roteiro do pitch | [roteiro_pitch.md](../apresentacao/roteiro_pitch.md) |
+| Slides do pitch em PDF | [SlidesPitchPsiWebAV3.pdf](../SlidesPitchPsiWebAV3.pdf) |
+| Vídeo-pitch gravado | [video_pitch_PsiWeb_AV3.mp4](../apresentacao/video_pitch_PsiWeb_AV3.mp4) |
 | Fontes UML editáveis | [Arquivos PlantUML](../diagramas/Arquivos%20PlantUML/) |
 | Exportações PNG | [Exportacoes](../diagramas/Exportacoes/) |
 | DDL do banco | [PsiWeb_SQL_v1_2.sql](../banco/PsiWeb_SQL_v1_2.sql) |
@@ -34,7 +35,7 @@ Na revisão **1.6**, a modelagem consolidou parâmetros tipados nas operações,
 - A compilação do PlantUML e a inspeção das imagens não comprovam correção funcional de um sistema.
 - O verificador PowerShell da revisão 1.7 passou no Windows em 30/11/2026. Em 01/12/2026, os scripts da revisão 1.8 passaram em PowerShell 7.4 e o DDL 1.8 passou em MySQL 8.0.33 e 9.7.4 (ver `validacao/resultado_mysql.txt`).
 - O quadro da equipe na seção 14 registra as funções e atuações de cada integrante. O vídeo-pitch foi gravado em 01/12/2026, com Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão falando.
-- O vídeo-pitch atende à exigência de pelo menos **dois integrantes falando** e segue o roteiro v1.8 e os slides alinhados ao dossiê 1.8.
+- O vídeo-pitch atende à exigência de pelo menos **dois integrantes falando** e usa os slides alinhados ao dossiê 1.8.
 - A incorporação à `main` deve ocorrer somente após a revisão da branch `av3-revisao-modelagem`.
 
 Consulte o [README da raiz](../../README.md) para visão geral, procedimentos de verificação e checklist da entrega.

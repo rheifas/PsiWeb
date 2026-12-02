@@ -20,8 +20,8 @@ Os links abaixo correspondem aos **nomes e caminhos existentes no repositório**
 | **Dossiê técnico 1.8 — Word** | [DossiePsiWebAV3_v1_8.docx](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_8.docx) |
 | **Dossiê técnico 1.8 — PDF** | [DossiePsiWebAV3_v1_8.pdf](Dossie_PsiWeb_AV3/DossiePsiWebAV3_v1_8.pdf) |
 | Slides para o pitch | [SlidesPitchPsiWebAV3.pptx](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pptx) |
-| Vídeo-pitch gravado | [Vídeo do PsiWeb (MP4)](Dossie_PsiWeb_AV3/apresentacao/WhatsApp%20Video%202026-12-01%20at%2020.09.15.mp4) |
-| Roteiro do vídeo | [roteiro_pitch.md](Dossie_PsiWeb_AV3/apresentacao/roteiro_pitch.md) |
+| Slides em PDF | [SlidesPitchPsiWebAV3.pdf](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pdf) |
+| Vídeo-pitch gravado | [video_pitch_PsiWeb_AV3.mp4](Dossie_PsiWeb_AV3/apresentacao/video_pitch_PsiWeb_AV3.mp4) |
 | **14 diagramas UML editáveis** | [Arquivos PlantUML](Dossie_PsiWeb_AV3/diagramas/Arquivos%20PlantUML/) |
 | **14 exportações PNG** | [Exportacoes](Dossie_PsiWeb_AV3/diagramas/Exportacoes/) |
 | Modelo de banco de dados (DDL) | [PsiWeb_SQL_v1_2.sql](Dossie_PsiWeb_AV3/banco/PsiWeb_SQL_v1_2.sql) |
@@ -58,7 +58,7 @@ Os seis integrantes estão identificados na capa e na folha de rosto do dossiê 
 | Ivan Ramos de Oliveira Mourão | Modelagem UML, revisão e vídeo-pitch |
 | Rafael Mendes Sampaio Scherer | Documentação e requisitos |
 
-O vídeo-pitch foi gravado em 01/12/2026 com quatro integrantes falando partes diferentes do projeto (Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão), conforme o [roteiro v1.8](Dossie_PsiWeb_AV3/apresentacao/roteiro_pitch.md) e os [slides](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pptx).
+O vídeo-pitch foi gravado em 01/12/2026 com quatro integrantes falando partes diferentes do projeto (Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão), com apoio dos [slides](Dossie_PsiWeb_AV3/SlidesPitchPsiWebAV3.pptx).
 
 ## Estrutura do repositório
 
@@ -67,10 +67,10 @@ README.md
 Dossie_PsiWeb_AV3/
 ├── DossiePsiWebAV3_v1_8.docx
 ├── DossiePsiWebAV3_v1_8.pdf
+├── SlidesPitchPsiWebAV3.pdf
 ├── SlidesPitchPsiWebAV3.pptx
 ├── apresentacao/
-│   ├── roteiro_pitch.md
-│   └── WhatsApp Video 2026-12-01 at 20.09.15.mp4
+│   └── video_pitch_PsiWeb_AV3.mp4
 ├── banco/
 │   └── PsiWeb_SQL_v1_2.sql
 ├── diagramas/
@@ -102,4 +102,4 @@ Em **01/12/2026**, os dois verificadores da revisão 1.8 foram executados com su
 
 ## Revisão documental 1.8
 
-A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. Nesta revisão, os slides 6, 7 e 11 passaram a exibir as figuras vigentes dos diagramas de casos de uso, classes, pacotes e componentes, e o roteiro do vídeo foi substituído pela versão 1.8.
+A revisão 1.8 alinha os nomes de casos de uso, documenta a programação do lembrete na confirmação, incorpora as dez regras de negócio na matriz, explicita a administração de usuários/perfis e individualiza os serviços, pacotes e ambientes de execução. Nesta revisão, os slides 6, 7 e 11 passaram a exibir as figuras vigentes dos diagramas de casos de uso, classes, pacotes e componentes.

@@ -34,7 +34,7 @@ A entrega ainda exige ajustes de detalhamento e conferência de leitura dos diag
 | Dossiê organizado | Um DOCX e um PDF na revisão 1.8 | Versão vigente identificada. A organização não equivale a uma certificação de conformidade ABNT |
 | Histórico e organização do repositório | README, documentação e histórico Git | Uma versão vigente de cada artefato, com versões superadas recuperáveis no histórico Git |
 | Identificação e relatório de participação | Capa, folha de rosto e seção 14 do dossiê 1.8 | Seis integrantes identificados, com funções e atuações informadas pelo grupo (atualizado na revisão 1.7). Na revisão 1.8, a seção 14 registra a gravação do vídeo em 01/12/2026 e os quatro integrantes que falam |
-| Vídeo com pelo menos dois alunos | apresentacao/roteiro_pitch.md (roteiro v1.8) e slides | Roteiro com quatro integrantes falando partes diferentes, alinhado aos slides e às figuras do dossiê 1.8. Vídeo gravado em 01/12/2026 com quatro integrantes falando. A duração estimada (cerca de 8 minutos) é escolha do grupo, não exigência do enunciado |
+| Vídeo com pelo menos dois alunos | apresentacao/video_pitch_PsiWeb_AV3.mp4 e slides | Vídeo gravado em 01/12/2026 com quatro integrantes falando partes diferentes, alinhado aos slides e às figuras do dossiê 1.8. A duração estimada (cerca de 8 minutos) é escolha do grupo, não exigência do enunciado |
 
 ## Leitura dos PNGs
 
@@ -87,20 +87,20 @@ Os diagramas 02, 03, 04, 11, 12 e 13 foram exportados novamente em alta resoluç
 
 ## Correções de coerência da revisão 1.8 (01/12/2026)
 - Slides: as figuras dos slides 6 (casos de uso), 7 (classes) e 11 (pacotes e componentes) foram substituídas pelas exportações vigentes da revisão 1.8; antes mostravam as versões anteriores desses diagramas. As referências "dossiê 1.7" nos slides 15 e 17 e nas notas do apresentador passaram a "dossiê 1.8".
-- Roteiro: `apresentacao/roteiro_pitch.md` passou a conter o roteiro v1.8 (quatro integrantes), no lugar do roteiro genérico para dois apresentadores.
+- Roteiro: `apresentacao/roteiro_pitch.md` passou a conter o roteiro v1.8 (quatro integrantes), no lugar do roteiro genérico para dois apresentadores (o arquivo foi retirado do pacote na organização final de 02/12/2026).
 - Dossiê: o Formulário de Identificação passou a indicar "Versão documental 1.8", em coerência com a folha de rosto.
 - Manifesto de arquivos atualizado com os novos tamanhos e hashes SHA-256.
-- Vídeo-pitch registrado como gravado em 01/12/2026, com Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão falando (seção 14 do dossiê, README e roteiro).
+- Vídeo-pitch registrado como gravado em 01/12/2026, com Guilherme Sales Junqueira Xavier, Gilson de Araújo Prata Júnior, Pedro Gustavo Bispo dos Santos e Ivan Ramos de Oliveira Mourão falando (seção 14 do dossiê e README).
 
 ## Testes executados em 01/12/2026
 | Teste | Ambiente | Resultado |
 | --- | --- | --- |
 | `verificar_consistencia.ps1` | PowerShell 7.4.6 | OK: 15 tabelas, 57 campos, 16 FKs, 2 CHECKs, 15 RF, 7 RNF, 10 RN e 14 fontes. Controle negativo (linha removida do dicionário) interrompeu com erro, como esperado |
-| `verificar_organizacao.ps1` | PowerShell 7.4.6 | OK: um DOCX, um PDF, 14 fontes, 14 PNGs e todos os links Markdown locais resolvidos |
+| `verificar_organizacao.ps1` | PowerShell 7.4.6 | OK: um dossiê DOCX, um dossiê PDF, 14 fontes, 14 PNGs, sem temporários do Office e todos os links Markdown locais resolvidos |
 | DDL `PsiWeb_SQL_v1_2.sql` | MySQL 8.0.33 e 9.7.4, bases descartáveis | Executado sem erros |
 | `validar_estrutura_mysql.sql` | MySQL 8.0.33 e 9.7.4 | 15/15 tabelas, 57/57 colunas, 16/16 FKs, 2/2 CHECKs |
 | `teste_integridade_mysql.sql` (dados fictícios) | MySQL 8.0.33 e 9.7.4 | CHECK, FK, ENUM, UNIQUE e bloqueio de exclusão rejeitaram os casos inválidos; aquisição PENDENTE para PROCESSANDO afetou 1 linha |
-| Abertura de DOCX, PDF e PPTX | LibreOffice 24.2 e python-pptx | Os três arquivos abriram sem erro; PDF com 54 páginas |
+| Abertura de DOCX, PDF e PPTX | LibreOffice 24.2 e python-pptx | Os três arquivos abriram sem erro; PDF do dossiê com 56 páginas (gerado no LibreOffice) |
 | Correspondência das figuras | SHA-256 | Os 14 PNGs são idênticos às figuras do DOCX; os slides 3, 6, 7, 8, 9, 10 e 11 usam os PNGs vigentes |
 
 Não executado nesta conferência: nova compilação PlantUML (a execução do Java foi bloqueada no ambiente usado). O JAR incluído foi conferido por SHA-256 e é idêntico ao arquivo oficial `plantuml-mit-light-1.2026.10.jar` publicado no GitHub do PlantUML. Para repetir a compilação, executar `validar_plantuml.bat` no Windows.
@@ -110,3 +110,10 @@ Não executado nesta conferência: nova compilação PlantUML (a execução do J
 - Seção 7: as colunas Classe e Tabela foram alargadas para não partir nomes como VinculoProfissional e registro_auditoria.
 - Quinze parágrafos acrescentados em revisões anteriores, que estavam em Times New Roman com espaçamento diferente, passaram ao padrão Arial do documento.
 - Sumário conferido página a página contra o PDF gerado.
+
+## Organização final do pacote (02/12/2026)
+- Removidos os arquivos temporários do Word (`~$...docx`, `~WRL....tmp`) que estavam na pasta do dossiê.
+- O vídeo foi renomeado para `apresentacao/video_pitch_PsiWeb_AV3.mp4` (nome sem espaços); os links do README foram corrigidos.
+- O roteiro do vídeo não faz parte do pacote final, por decisão da equipe; o vídeo gravado e os slides são a evidência do pitch. No dossiê, o Anexo H (roteiro) foi retirado e a seção 15 deixou de citar o roteiro, mantendo apenas a referência aos slides; a paginação e o sumário não mudaram.
+- As correções de formatação da seção 11, da seção 7 e do sumário foram reaplicadas sobre o DOCX editado no Word pela equipe, preservando as alterações de texto feitas pela equipe.
+- `verificar_organizacao.ps1` passou a contar apenas os arquivos `DossiePsiWebAV3*`, pois o PDF dos slides é uma entrega legítima, e a recusar temporários do Office.

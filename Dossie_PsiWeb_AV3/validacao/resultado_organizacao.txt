@@ -1,4 +1,4 @@
-EXECUCAO DA REVISAO 1.8 (01/12/2026): verificar_organizacao.ps1 em PowerShell 7.4.6 (Linux)
-OK: um DOCX, um PDF, 14 fontes, 14 PNGs, pares completos e ausencia de copias antigas
-OK: 34 links Markdown locais resolvidos
+EXECUCAO DA ORGANIZACAO FINAL (02/12/2026): verificar_organizacao.ps1 em PowerShell 7.4.6 (Linux)
+OK: um dossie DOCX, um dossie PDF, 14 fontes, 14 PNGs, pares completos, sem copias antigas nem temporarios do Office
+OK: 35 links Markdown locais resolvidos
 Limite: links externos e semantica UML exigem conferencia especifica

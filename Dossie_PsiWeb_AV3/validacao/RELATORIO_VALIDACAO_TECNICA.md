@@ -24,7 +24,7 @@ A auditoria anterior utilizou Java OpenJDK 25 e PlantUML 1.2026.10. Nesta revis�
 
 RF-004 e UC-03 descrevem os limites da edição do próprio perfil. RF-015 e UC-04 identificam a consulta exclusiva da própria agenda, com o paciente obtido pela conta autenticada. As sequências e os pacotes utilizam os mesmos nomes de repositórios. RN-009 define o prazo e a revalidação da expiração. RN-010 define a aquisição do lembrete em PROCESSANDO, uma tentativa automática e o encerramento em ENVIADO, FALHOU ou CANCELADO conforme o resultado.
 
-As descrições das figuras foram alinhadas aos respectivos diagramas. O dossiê, os requisitos, a matriz, as fontes, as exportações e o roteiro refletem as mesmas decisões técnicas.
+As descrições das figuras foram alinhadas aos respectivos diagramas. O dossiê, os requisitos, a matriz, as fontes e as exportações refletem as mesmas decisões técnicas.
 
 ## Limites
 
@@ -36,7 +36,7 @@ Não foram executados testes de autenticação real, concorrência, transações
 
 ## Conclusão para a apresentação
 
-As verificações executadas permitem apresentar a revisão como um conjunto de artefatos de análise e projeto conferidos. A identificação e as contribuições da equipe constam do dossiê a partir da revisão 1.7. Cabe ao grupo validar as decisões com o líder e gravar o vídeo com pelo menos dois participantes. O roteiro v1.8 em apresentacao/roteiro_pitch.md acompanha esta revisão.
+As verificações executadas permitem apresentar a revisão como um conjunto de artefatos de análise e projeto conferidos. A identificação e as contribuições da equipe constam do dossiê a partir da revisão 1.7. Cabe ao grupo validar as decisões com o líder e gravar o vídeo com pelo menos dois participantes.
 
 ## Complemento executado na revisão 1.6 (29/11/2026)
 
